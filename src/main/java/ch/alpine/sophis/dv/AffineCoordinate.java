@@ -7,7 +7,7 @@ import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.UnitVector;
-import ch.alpine.tensor.jet.AppendOne;
+import ch.alpine.tensor.jet.AffineAppend;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.mat.TransposeMatrixDot;
 import ch.alpine.tensor.mat.cd.LDLDecomposition;
@@ -28,7 +28,7 @@ public enum AffineCoordinate implements Genesis {
   @Override // from Genesis
   public Tensor origin(Tensor levers) {
     MatrixQ.require(levers);
-    Tensor x = Slash.of(levers, AppendOne.FUNCTION);
+    Tensor x = Slash.of(levers, AffineAppend.M1);
     int d = Unprotect.dimension1Hint(levers);
     Tensor u = UnitVector.of(d + 1, d);
     Tensor matrix = TransposeMatrixDot.self(x);

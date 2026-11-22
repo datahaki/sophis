@@ -6,7 +6,7 @@ import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.UnitVector;
-import ch.alpine.tensor.jet.AppendOne;
+import ch.alpine.tensor.jet.AffineAppend;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.mat.pi.LagrangeMultiplier;
 import ch.alpine.tensor.nrm.NormalizeTotal;
@@ -21,7 +21,7 @@ enum LagrangeCoordinates {
    * @return */
   public static Tensor of(Tensor levers, Tensor target) {
     MatrixQ.require(levers);
-    Tensor eqs = Slash.of(levers, AppendOne.FUNCTION);
+    Tensor eqs = Slash.of(levers, AffineAppend.M1);
     int d = Unprotect.dimension1Hint(levers) + 1;
     Tensor rhs = UnitVector.of(d, d - 1);
     /* least squares is required if eqs do not have max rank, which is the case
