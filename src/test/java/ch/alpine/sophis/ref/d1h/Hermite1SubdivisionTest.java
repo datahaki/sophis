@@ -15,7 +15,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.jet.JetScalar;
+import ch.alpine.tensor.jet.Jet;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.sca.ply.Polynomial;
 
@@ -33,10 +33,10 @@ class Hermite1SubdivisionTest {
     Tensor x = Subdivide.of(-5, 5, 20);
     Tensor expect = x.maps(stf);
     assertEquals(tensor, expect);
-    Tensor points = Tensor.of(control.stream().map(JetScalar::of));
+    Tensor points = Tensor.of(control.stream().map(Jet::of));
     FourPointCurveSubdivision fps = new FourPointCurveSubdivision(RGroup.INSTANCE);
     Tensor string = fps.string(points);
-    Tensor lifted = Tensor.of(tensor.stream().map(JetScalar::of));
+    Tensor lifted = Tensor.of(tensor.stream().map(Jet::of));
     assertEquals( //
         string.extract(2, string.length() - 3), //
         lifted.extract(2, lifted.length() - 3));
@@ -56,10 +56,10 @@ class Hermite1SubdivisionTest {
     Tensor x = Subdivide.of(-5, 5, 20).maps(lift);
     Tensor expect = x.maps(stf);
     assertEquals(tensor, expect);
-    Tensor points = Tensor.of(control.stream().map(JetScalar::of));
+    Tensor points = Tensor.of(control.stream().map(Jet::of));
     FourPointCurveSubdivision fps = new FourPointCurveSubdivision(RGroup.INSTANCE);
     Tensor string = fps.string(points);
-    Tensor lifted = Tensor.of(tensor.stream().map(JetScalar::of));
+    Tensor lifted = Tensor.of(tensor.stream().map(Jet::of));
     assertEquals( //
         string.extract(2, string.length() - 3), //
         lifted.extract(2, lifted.length() - 3));
