@@ -11,6 +11,7 @@ import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.itp.AbstractInterpolation;
 import ch.alpine.tensor.itp.BinaryAverage;
 import ch.alpine.tensor.itp.Interpolation;
+import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.ply.InterpolatingPolynomial;
 
 /** implementation uses knots 0, 1, 2, ...
@@ -40,5 +41,11 @@ public class LagrangeInterpolation extends AbstractInterpolation implements Seri
   @Override // from Interpolation
   public Tensor at(Scalar index) {
     return scalarTensorFunction.apply(index);
+  }
+
+  @Override
+  public CoordinateBoundingBox domain() {
+    // TODO Auto-generated method stub
+    return null;
   }
 }

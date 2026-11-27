@@ -10,6 +10,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.itp.AbstractInterpolation;
 import ch.alpine.tensor.itp.BinaryAverage;
 import ch.alpine.tensor.itp.Interpolation;
+import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Floor;
 
 /** univariate geodesic interpolation
@@ -50,5 +51,11 @@ public class GeodesicInterpolation extends AbstractInterpolation implements Seri
         tensor.get(below), //
         tensor.get(below + 1), //
         remain);
+  }
+
+  @Override
+  public CoordinateBoundingBox domain() {
+    // TODO Auto-generated method stub
+    return null;
   }
 }

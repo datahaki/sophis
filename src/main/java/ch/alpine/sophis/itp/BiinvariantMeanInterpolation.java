@@ -19,6 +19,7 @@ import ch.alpine.tensor.itp.AbstractInterpolation;
 import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.itp.LinearInterpolation;
 import ch.alpine.tensor.lie.TensorProduct;
+import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Floor;
 
 /** In general, the function {@link #get(Tensor)} has to be called with exactly the number
@@ -69,5 +70,11 @@ class BiinvariantMeanInterpolation extends AbstractInterpolation implements Seri
     return biinvariantMean.mean( //
         tensor.block(List.of(below), List.of(2)), // sequence
         Tensors.of(RealScalar.ONE.subtract(remain), remain));
+  }
+
+  @Override
+  public CoordinateBoundingBox domain() {
+    // TODO Auto-generated method stub
+    return null;
   }
 }
