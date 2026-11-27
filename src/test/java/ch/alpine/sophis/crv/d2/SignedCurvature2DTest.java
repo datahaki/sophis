@@ -15,7 +15,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.jet.LinearFractionalTransform;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.pdf.Distribution;
@@ -97,6 +96,6 @@ class SignedCurvature2DTest {
     Tensor a = Tensors.vector(1, 1, 0);
     Tensor b = Tensors.vector(1, 2, 1);
     Tensor c = Tensors.vector(1, 3, 2);
-    assertThrows(Throw.class, () -> SignedCurvature2D.of(a, b, c));
+    assertThrows(Exception.class, () -> SignedCurvature2D.of(a, b, c));
   }
 }

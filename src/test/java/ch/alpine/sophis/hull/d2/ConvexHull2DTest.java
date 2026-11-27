@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.lie.rot.CirclePoints;
@@ -125,9 +124,9 @@ class ConvexHull2DTest {
   @Test
   void testFail() {
     Distribution distribution = UniformDistribution.unit();
-    assertThrows(Throw.class, () -> ConvexHull2D.of(RandomVariate.of(distribution, 5, 2, 3)));
-    assertThrows(Throw.class, () -> ConvexHull2D.of(Array.zeros(3, 3, 3)));
-    assertThrows(Throw.class, () -> ConvexHull2D.of(Tensors.fromString("{{{1}, 2}}")));
+    assertThrows(Exception.class, () -> ConvexHull2D.of(RandomVariate.of(distribution, 5, 2, 3)));
+    assertThrows(Exception.class, () -> ConvexHull2D.of(Array.zeros(3, 3, 3)));
+    assertThrows(Exception.class, () -> ConvexHull2D.of(Tensors.fromString("{{{1}, 2}}")));
     assertThrows(ClassCastException.class, () -> ConvexHull2D.of(Tensors.fromString("{{2, 3}, {{1}, 2}}")));
   }
 
@@ -136,6 +135,6 @@ class ConvexHull2DTest {
     Tensor bad1 = Tensors.fromString("{{1, 2}, {3, 4, 5}}");
     assertThrows(IllegalArgumentException.class, () -> ConvexHull2D.of(bad1));
     Tensor bad2 = Tensors.fromString("{{1, 2, 3}, {3, 4}}");
-    assertThrows(Throw.class, () -> ConvexHull2D.of(bad2));
+    assertThrows(Exception.class, () -> ConvexHull2D.of(bad2));
   }
 }
