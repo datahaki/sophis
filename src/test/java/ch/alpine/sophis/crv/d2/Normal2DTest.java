@@ -47,7 +47,7 @@ class Normal2DTest {
       Tensor string = Normal2D.INSTANCE.string(tensor);
       assertEquals(string.length(), count);
       if (0 < string.length())
-        assertEquals(EqualsReduce.zero(string), RealScalar.ZERO);
+        assertEquals(EqualsReduce.A0.apply(string), RealScalar.ZERO);
     }
   }
 

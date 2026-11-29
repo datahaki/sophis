@@ -46,6 +46,6 @@ public enum SignedCurvature2D {
   }
 
   public static Scalar orElseZero(Tensor a, Tensor b, Tensor c) {
-    return of(a, b, c).orElseGet(() -> Unprotect.negateUnit(EqualsReduce.zero(Flatten.of(a, b, c))));
+    return of(a, b, c).orElseGet(() -> Unprotect.negateUnit(EqualsReduce.A0.apply(Flatten.of(a, b, c))));
   }
 }

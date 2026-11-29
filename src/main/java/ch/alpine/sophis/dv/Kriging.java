@@ -80,7 +80,7 @@ public record Kriging(Sedarim sedarim, Scalar one, Tensor weights, Tensor invers
     SymmetricMatrixQ.INSTANCE.require(vardst);
     Tensor matrix = vardst.subtract(SymmetricMatrixQ.INSTANCE.require(covariance));
     // TODO IMPL probably can be simplified
-    Scalar one = Quantity.of(RealScalar.ONE, QuantityUnit.of(EqualsReduce.zero(matrix)));
+    Scalar one = Quantity.of(RealScalar.ONE, QuantityUnit.of(EqualsReduce.A0.apply(matrix)));
     int n = matrix.length();
     Tensor rhs = Tensors.of(values.get(0).maps(Scalar::zero));
     LagrangeMultiplier lagrangeMultiplier = //

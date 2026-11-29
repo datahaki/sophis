@@ -55,7 +55,7 @@ class SutherlandHodgmanAlgorithmTest {
           SutherlandHodgmanAlgorithm.of(CirclePoints.of(3 + count).maps(s -> Quantity.of(s, "m"))) //
               .apply(tensor);
       Tensor tensor2 = polyclipResult.tensor();
-      EqualsReduce.zero(tensor2);
+      EqualsReduce.A0.apply(tensor2);
     }
   }
 

@@ -7,10 +7,13 @@ import java.util.Objects;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.itp.AbstractInterpolation;
 import ch.alpine.tensor.itp.BinaryAverage;
 import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Floor;
 
 /** univariate geodesic interpolation
@@ -29,15 +32,18 @@ public class GeodesicInterpolation extends AbstractInterpolation implements Seri
   // ---
   private final BinaryAverage binaryAverage;
   private final Tensor tensor;
+  private final CoordinateBoundingBox cbb;
 
   private GeodesicInterpolation(BinaryAverage binaryAverage, Tensor tensor) {
     this.binaryAverage = binaryAverage;
     this.tensor = tensor;
+    Clip clip = Clips.positive(tensor.length() - 1);
+    cbb = CoordinateBoundingBox.of(clip);
   }
 
   @Override // from Interpolation
   public Tensor get(Tensor index) {
-    throw new UnsupportedOperationException();
+    return at(VectorQ.requireLength(index, 1).Get(0));
   }
 
   @Override // from Interpolation
@@ -55,7 +61,6 @@ public class GeodesicInterpolation extends AbstractInterpolation implements Seri
 
   @Override
   public CoordinateBoundingBox domain() {
-    // TODO Auto-generated method stub
-    return null;
+    return cbb;
   }
 }

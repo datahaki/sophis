@@ -12,6 +12,8 @@ import ch.alpine.tensor.itp.AbstractInterpolation;
 import ch.alpine.tensor.itp.BinaryAverage;
 import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.ply.InterpolatingPolynomial;
 
 /** implementation uses knots 0, 1, 2, ...
@@ -27,10 +29,13 @@ public class LagrangeInterpolation extends AbstractInterpolation implements Seri
 
   // ---
   private final ScalarTensorFunction scalarTensorFunction;
+  private final CoordinateBoundingBox cbb;
 
   private LagrangeInterpolation(BinaryAverage binaryAverage, Tensor tensor) {
     scalarTensorFunction = InterpolatingPolynomial.of(binaryAverage, Range.of(0, tensor.length())) //
         .scalarTensorFunction(tensor);
+    Clip clip = Clips.positive(tensor.length() - 1);
+    cbb = CoordinateBoundingBox.of(clip);
   }
 
   @Override // from Interpolation
@@ -45,7 +50,6 @@ public class LagrangeInterpolation extends AbstractInterpolation implements Seri
 
   @Override
   public CoordinateBoundingBox domain() {
-    // TODO Auto-generated method stub
-    return null;
+    return cbb;
   }
 }

@@ -13,6 +13,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.itp.AbstractInterpolation;
@@ -20,6 +21,7 @@ import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.itp.LinearInterpolation;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Floor;
 
 /** In general, the function {@link #get(Tensor)} has to be called with exactly the number
@@ -38,10 +40,14 @@ class BiinvariantMeanInterpolation extends AbstractInterpolation implements Seri
   // ---
   private final BiinvariantMean biinvariantMean;
   private final Tensor tensor;
+  private final CoordinateBoundingBox cbb;
 
   private BiinvariantMeanInterpolation(BiinvariantMean biinvariantMean, Tensor tensor) {
     this.biinvariantMean = biinvariantMean;
     this.tensor = tensor;
+    cbb = CoordinateBoundingBox.of(Dimensions.of(tensor).stream() //
+        .map(i -> i - 1) //
+        .map(Clips::positive));
   }
 
   @Override // from Interpolation
@@ -74,7 +80,6 @@ class BiinvariantMeanInterpolation extends AbstractInterpolation implements Seri
 
   @Override
   public CoordinateBoundingBox domain() {
-    // TODO Auto-generated method stub
-    return null;
+    return cbb;
   }
 }

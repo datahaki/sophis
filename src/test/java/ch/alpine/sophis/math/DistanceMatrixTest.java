@@ -31,7 +31,7 @@ class DistanceMatrixTest {
     Tensor sequence = RandomVariate.of(distribution, 10, 3);
     Tensor tensor = DistanceMatrix.of(sequence, Vector2Norm::between);
     SquareMatrixQ.INSTANCE.require(tensor);
-    assertEquals(EqualsReduce.zero(tensor), Quantity.of(0, "A"));
+    assertEquals(EqualsReduce.A0.apply(tensor), Quantity.of(0, "A"));
     SymmetricMatrixQ.INSTANCE.require(tensor);
   }
 
