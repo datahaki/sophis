@@ -6,6 +6,7 @@ import java.util.function.Function;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Cache;
@@ -13,7 +14,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 /** samples a given window function uniformly in the interval [-1/2, 0] */
-public class HalfWindowSampler extends BaseWindowSampler {
+public class HalfWindowSampler extends WindowSampler {
   private static final int CACHE_SIZE = 32;
   private static final Clip CLIP = Clips.interval(Rational.HALF.negate(), RealScalar.ZERO);
 
@@ -22,18 +23,19 @@ public class HalfWindowSampler extends BaseWindowSampler {
     return Cache.of(new HalfWindowSampler(windowFunction), CACHE_SIZE);
   }
 
-  // ---
-  private HalfWindowSampler(ScalarUnaryOperator windowFunction) {
+  public HalfWindowSampler(ScalarUnaryOperator windowFunction) {
     super(windowFunction);
   }
 
-  @Override // from BaseWindowSampler
-  protected Tensor samples(int length) {
-    return isContinuous //
-        ? Tensor.of(Subdivide.increasing(CLIP, length) //
-            .maps(windowFunction) //
-            .stream().skip(1).limit(length)) // TODO what is the length?
-        : Subdivide.increasing(CLIP, length - 1) //
-            .maps(windowFunction);
+  @Override
+  public Tensor domain(int length) {
+    return skipHalf() //
+        ? Drop.head(Subdivide.increasing(CLIP, length), 1)
+        : Subdivide.increasing(CLIP, length - 1);
+  }
+
+  @Override
+  protected String title() {
+    return "HALF";
   }
 }

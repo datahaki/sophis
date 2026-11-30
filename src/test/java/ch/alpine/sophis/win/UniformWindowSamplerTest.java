@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.function.Function;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Rational;
@@ -22,17 +24,24 @@ import ch.alpine.tensor.sca.win.HannWindow;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 class UniformWindowSamplerTest {
-  @Test
-  void testSimple() {
-    for (WindowFunctions smoothingKernel : WindowFunctions.values()) {
-      Function<Integer, Tensor> function = UniformWindowSampler.of(smoothingKernel.get());
-      for (int count = 1; count <= 10; ++count) {
-        Tensor tensor = function.apply(count);
-        assertEquals(tensor.length(), count);
-        SymmetricVectorQ.INSTANCE.require(tensor);
-        AffineVectorQ.INSTANCE.require(tensor); // , Chop._08);
-      }
+  @ParameterizedTest
+  @EnumSource
+  void testSimple(WindowFunctions windowFunctions) {
+    Function<Integer, Tensor> function = UniformWindowSampler.of(windowFunctions.get());
+    for (int count = 1; count <= 10; ++count) {
+      Tensor tensor = function.apply(count);
+      assertEquals(tensor.length(), count);
+      SymmetricVectorQ.INSTANCE.require(tensor);
+      AffineVectorQ.INSTANCE.require(tensor); // , Chop._08);
     }
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void testDomain(WindowFunctions windowFunctions) {
+    UniformWindowSampler uniformWindowSampler = new UniformWindowSampler(windowFunctions.get());
+    Tensor domain = uniformWindowSampler.domain(2);
+    IO.println(domain + " " + uniformWindowSampler.skipHalf() + " " + windowFunctions);
   }
 
   @Test
@@ -47,16 +56,15 @@ class UniformWindowSamplerTest {
         0.08562916395501292));
   }
 
-  @Test
-  void testMemoUnmodifiable() {
-    for (WindowFunctions smoothingKernel : WindowFunctions.values()) {
-      Function<Integer, Tensor> function = UniformWindowSampler.of(smoothingKernel.get());
-      for (int count = 1; count < 5; ++count) {
-        Tensor val1 = function.apply(count);
-        Tensor val2 = function.apply(count);
-        assertTrue(val1 == val2); // equal by reference
-        assertThrows(Exception.class, () -> val1.set(RealScalar.ZERO, 0));
-      }
+  @ParameterizedTest
+  @EnumSource
+  void testMemoUnmodifiable(WindowFunctions windowFunctions) {
+    Function<Integer, Tensor> function = UniformWindowSampler.of(windowFunctions.get());
+    for (int count = 1; count < 5; ++count) {
+      Tensor val1 = function.apply(count);
+      Tensor val2 = function.apply(count);
+      assertTrue(val1 == val2); // equal by reference
+      assertThrows(Exception.class, () -> val1.set(RealScalar.ZERO, 0));
     }
   }
 

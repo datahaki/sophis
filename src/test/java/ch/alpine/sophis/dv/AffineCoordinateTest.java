@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.sophis.dv;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.Optional;
 import java.util.Random;
 import java.util.random.RandomGenerator;
@@ -14,7 +16,10 @@ import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophus.bm.IterativeBiinvariantMean;
 import ch.alpine.sophus.hs.s.Sphere;
 import ch.alpine.sophus.lie.rn.RGroup;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.ExactTensorQ;
+import ch.alpine.tensor.mat.HilbertMatrix;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.pdf.Distribution;
@@ -23,6 +28,8 @@ import ch.alpine.tensor.pdf.RandomSampleInterface;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
+import ch.alpine.tensor.qty.Quantity;
+import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Chop;
 
 class AffineCoordinateTest {
@@ -43,6 +50,14 @@ class AffineCoordinateTest {
       Chop._07.requireClose(w1, w2);
       Tolerance.CHOP.requireAllZero(w2.dot(levers));
     }
+  }
+
+  @Test
+  void testUnits() {
+    Tensor levers = HilbertMatrix.of(5, 3).maps(s -> Quantity.of(s, "m"));
+    Tensor origin = AffineCoordinate.INSTANCE.origin(levers);
+    ExactTensorQ.require(origin);
+    assertEquals(Total.ofVector(origin), RealScalar.ONE);
   }
 
   @Test

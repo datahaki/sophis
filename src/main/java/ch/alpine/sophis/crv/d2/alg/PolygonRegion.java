@@ -21,9 +21,7 @@ public class PolygonRegion implements MemberQ {
   }
 
   @Override // from Region
-  public boolean test(Tensor tensor) {
-    // TODO ALG design strict: only valid input
-    Tensor point = tensor.extract(0, 2);
+  public boolean test(Tensor point) {
     return coordinateBoundingBox.test(point) //
         && FranklinPnpoly.isInside(polygon, point);
   }

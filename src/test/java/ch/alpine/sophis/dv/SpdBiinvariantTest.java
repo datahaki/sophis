@@ -4,7 +4,6 @@ package ch.alpine.sophis.dv;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.jupiter.api.Test;
 
@@ -58,7 +57,7 @@ class SpdBiinvariantTest {
 
   @Test
   void testLagrangeProperty() {
-    Random random = ThreadLocalRandom.current();
+    Random random = new Random(42);
     int d = 2;
     int len = 5 + random.nextInt(3);
     SpdNManifold spdNManifold = new SpdNManifold(d);

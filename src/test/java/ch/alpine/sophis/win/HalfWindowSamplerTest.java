@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.function.Function;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.RealScalar;
@@ -20,15 +22,14 @@ import ch.alpine.tensor.sca.win.HannWindow;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 class HalfWindowSamplerTest {
-  @Test
-  void testSimple() {
-    for (WindowFunctions smoothingKernel : WindowFunctions.values()) {
-      Function<Integer, Tensor> function = HalfWindowSampler.of(smoothingKernel.get());
-      for (int count = 1; count <= 10; ++count) {
-        Tensor tensor = function.apply(count);
-        assertEquals(tensor.length(), count);
-        AffineVectorQ.INSTANCE.require(tensor); // , Chop._08);
-      }
+  @ParameterizedTest
+  @EnumSource
+  void testSimple(WindowFunctions smoothingKernel) {
+    Function<Integer, Tensor> function = HalfWindowSampler.of(smoothingKernel.get());
+    for (int count = 1; count <= 10; ++count) {
+      Tensor tensor = function.apply(count);
+      assertEquals(tensor.length(), count);
+      AffineVectorQ.INSTANCE.require(tensor); // , Chop._08);
     }
   }
 

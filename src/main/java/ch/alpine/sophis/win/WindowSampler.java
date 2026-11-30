@@ -10,17 +10,18 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
+import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.sca.Chop;
 
-abstract class BaseWindowSampler implements Function<Integer, Tensor>, Serializable {
-  protected final ScalarUnaryOperator windowFunction;
-  protected final boolean isContinuous;
+public abstract class WindowSampler implements Function<Integer, Tensor>, Serializable {
+  private final ScalarUnaryOperator windowFunction;
+  private final boolean skipHalf;
 
   /** @param windowFunction for evaluation in the interval [-1/2, +1/2] */
-  protected BaseWindowSampler(ScalarUnaryOperator windowFunction) {
+  protected WindowSampler(ScalarUnaryOperator windowFunction) {
     this.windowFunction = windowFunction;
-    isContinuous = Chop._03.isZero(windowFunction.apply(Rational.HALF));
+    skipHalf = Chop._03.isZero(windowFunction.apply(Rational.HALF));
   }
 
   @Override // from IntegerTensorFunction
@@ -30,7 +31,22 @@ abstract class BaseWindowSampler implements Function<Integer, Tensor>, Serializa
         : NormalizeTotal.FUNCTION.apply(samples(length)).unmodifiable();
   }
 
+  public final boolean skipHalf() {
+    return skipHalf;
+  }
+
+  public abstract Tensor domain(int length);
+
   /** @param length 2 or greater
    * @return vector of weights of given length, not normalized */
-  protected abstract Tensor samples(int length);
+  protected final Tensor samples(int length) {
+    return domain(length).maps(windowFunction);
+  }
+
+  protected abstract String title();
+
+  @Override
+  public final String toString() {
+    return MathematicaFormat.concise("WindowSampler", title(), windowFunction, skipHalf());
+  }
 }

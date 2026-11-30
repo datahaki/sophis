@@ -12,7 +12,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 /** samples a given window function uniformly in the interval [-1/2, +1/2] */
-public class UniformWindowSampler extends BaseWindowSampler {
+public class UniformWindowSampler extends WindowSampler {
   private static final int CACHE_SIZE = 32;
   private static final Clip CLIP = Clips.absolute(Rational.HALF);
 
@@ -22,18 +22,19 @@ public class UniformWindowSampler extends BaseWindowSampler {
     return Cache.of(new UniformWindowSampler(windowFunction), CACHE_SIZE);
   }
 
-  // ---
-  private UniformWindowSampler(ScalarUnaryOperator windowFunction) {
+  public UniformWindowSampler(ScalarUnaryOperator windowFunction) {
     super(windowFunction);
   }
 
   @Override // from BaseWindowSampler
-  protected Tensor samples(int length) {
-    return isContinuous //
-        ? Tensor.of(Subdivide.increasing(CLIP, length + 1) //
-            .maps(windowFunction) //
-            .stream().skip(1).limit(length)) // TODO what is the length?
-        : Subdivide.increasing(CLIP, length - 1) //
-            .maps(windowFunction);
+  public Tensor domain(int length) {
+    return skipHalf() //
+        ? Subdivide.intermediate_increasing(CLIP, length)
+        : Subdivide.increasing(CLIP, length - 1);
+  }
+
+  @Override
+  protected String title() {
+    return "UNIFORM";
   }
 }

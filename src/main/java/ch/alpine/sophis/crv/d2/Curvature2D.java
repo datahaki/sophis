@@ -6,11 +6,12 @@ import java.util.List;
 
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Unprotect;
-import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Integers;
+import ch.alpine.tensor.red.EqualsReduce;
 import ch.alpine.tensor.sca.ply.TripleReduceExtrapolation;
 
 /** @see CurvatureComb */
@@ -25,7 +26,8 @@ public enum Curvature2D implements CurveOperator {
 
     @Override
     protected Tensor petite(Tensor sequence) {
-      return Array.zeros(sequence.length()); // TODO units
+      return Slash.of(sequence, EqualsReduce.A0) //
+          .maps(Unprotect::zero_negateUnit);
     }
   };
 

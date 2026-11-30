@@ -17,7 +17,7 @@ import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.num.RandomPermutation;
 
-/** TODO SOPHIS API does not enforce mandatory initialization of class, i.e setSeeds */
+/** TODO API does not enforce mandatory initialization of class, i.e setSeeds */
 public class KMeans {
   private static final int MAX_ITERATIONS = 200;
   // ---
