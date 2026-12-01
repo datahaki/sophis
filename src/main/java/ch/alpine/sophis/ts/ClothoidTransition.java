@@ -67,7 +67,7 @@ public class ClothoidTransition extends AbstractTransition {
     int steps = Ceiling.intValueExact(length().divide(minResolution));
     Tensor samples = sampled(length().divide(RealScalar.of(steps)));
     return new TransitionWrap( //
-        Drop.head(samples, 1), //
+        Drop.HEAD.of(samples, 1), //
         ConstantArray.of(length().divide(RealScalar.of(samples.length())), samples.length() - 1));
   }
 

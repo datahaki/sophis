@@ -30,7 +30,7 @@ public class HalfWindowSampler extends WindowSampler {
   @Override
   public Tensor domain(int length) {
     return skipHalf() //
-        ? Drop.head(Subdivide.increasing(CLIP, length), 1)
+        ? Drop.HEAD.of(Subdivide.increasing(CLIP, length), 1)
         : Subdivide.increasing(CLIP, length - 1);
   }
 
