@@ -17,6 +17,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.ExactTensorQ;
+import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.win.DirichletWindow;
 import ch.alpine.tensor.sca.win.GaussianWindow;
@@ -41,7 +42,7 @@ class UniformWindowSamplerTest {
   void testDomain(WindowFunctions windowFunctions) {
     UniformWindowSampler uniformWindowSampler = new UniformWindowSampler(windowFunctions.get());
     Tensor domain = uniformWindowSampler.domain(2);
-    IO.println(domain + " " + uniformWindowSampler.skipHalf() + " " + windowFunctions);
+    assertEquals(Mean.of(domain), RealScalar.ZERO);
   }
 
   @Test

@@ -42,7 +42,7 @@ class SimpleTest {
   @Test
   void testSimple1() {
     QuickHull3DHelper tester = new QuickHull3DHelper();
-    tester.debugEnable = true;
+    tester.debugEnable = false;
     Tensor coords = Partition.of(Tensors.vectorInt( //
         21, 0, 0, //
         0, 21, 0, //

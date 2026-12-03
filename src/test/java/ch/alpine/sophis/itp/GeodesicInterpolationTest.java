@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.sophis.itp;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
@@ -31,6 +32,7 @@ class GeodesicInterpolationTest {
     assertThrows(Exception.class, () -> interpolation.at(RealScalar.of(-0.01)));
     assertThrows(Exception.class, () -> interpolation.at(RealScalar.of(2.01)));
     assertThrows(Exception.class, () -> interpolation.get(RealScalar.of(0)));
-    assertThrows(Exception.class, () -> interpolation.get(Tensors.vector(0)));
+    assertEquals(interpolation.get(Tensors.vector(0)), Tensors.vector(1, 2, 3));
+    assertEquals(interpolation.get(Tensors.vector(1)), Tensors.vector(4, 3, 2));
   }
 }

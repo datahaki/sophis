@@ -189,8 +189,8 @@ class Se2BiinvariantTest {
         Tensor weights = barycentricCoordinate.weights(sequence, sequence.get(index));
         AffineVectorQ.INSTANCE.require(weights); // , Chop._08);
         if (!Chop._06.isClose(weights, UnitVector.of(n, index))) {
-          IO.println(barycentricCoordinate);
-          IO.println(weights);
+          // IO.println(barycentricCoordinate);
+          // IO.println(weights);
         }
       }
     }

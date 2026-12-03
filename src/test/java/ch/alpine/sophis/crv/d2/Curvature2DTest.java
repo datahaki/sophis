@@ -24,7 +24,6 @@ class Curvature2DTest {
   void testString2() {
     Tensor points = Tensors.fromString("{{0, 0}, {1, 1}}");
     Tensor vector = Curvature2D.INSTANCE.string(points);
-    IO.println(vector);
     Tolerance.CHOP.requireClose(vector, Tensors.vector(0, 0));
   }
 

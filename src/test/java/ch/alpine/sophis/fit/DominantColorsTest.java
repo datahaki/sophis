@@ -9,7 +9,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
-import ch.alpine.tensor.io.Pretty;
+import ch.alpine.tensor.mat.MatrixQ;
 
 class DominantColorsTest {
   @Test
@@ -18,6 +18,6 @@ class DominantColorsTest {
     bufferedImage = ImageResize.DEGREE_0.of(bufferedImage, 10, 10);
     Tensor tensor = ImageFormat.from(bufferedImage);
     Tensor seeds = DominantColors.of(tensor, 5);
-    IO.println(Pretty.of(seeds));
+    MatrixQ.requireSize(seeds, 5, 4);
   }
 }

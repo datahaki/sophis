@@ -17,8 +17,7 @@ public enum DominantColors {
     Tensor sequence = Flatten.of(image, 1);
     KMeans kMeans = new KMeans(biinvariant.relative_distances(sequence), new CenterMean(RGroup.INSTANCE.biinvariantMean()), sequence);
     kMeans.setSeeds(k);
-    int complete = kMeans.complete();
-    IO.println(complete);
+    kMeans.complete();
     return kMeans.seeds();
   }
 }

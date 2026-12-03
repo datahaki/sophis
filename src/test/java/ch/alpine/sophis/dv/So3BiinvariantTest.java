@@ -106,8 +106,8 @@ class So3BiinvariantTest {
         Tensor weights = barycentricCoordinate.weights(sequence, point);
         AffineVectorQ.INSTANCE.require(weights);
         if (!Chop._06.isClose(weights, UnitVector.of(n, index))) {
-          IO.println(barycentricCoordinate);
-          IO.println(weights);
+          // IO.println(barycentricCoordinate);
+          // IO.println(weights);
           // fail();
           // Chop._06.requireClose(weights, UnitVector.of(n, index));
         } else {
