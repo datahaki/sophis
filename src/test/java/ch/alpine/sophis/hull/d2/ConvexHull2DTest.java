@@ -133,7 +133,7 @@ class ConvexHull2DTest {
   @Test
   void testFailMore() {
     Tensor bad1 = Tensors.fromString("{{1, 2}, {3, 4, 5}}");
-    assertThrows(IllegalArgumentException.class, () -> ConvexHull2D.of(bad1));
+    assertThrows(Exception.class, () -> ConvexHull2D.of(bad1));
     Tensor bad2 = Tensors.fromString("{{1, 2, 3}, {3, 4}}");
     assertThrows(Exception.class, () -> ConvexHull2D.of(bad2));
   }

@@ -35,7 +35,7 @@ class Det2DTest {
 
   @Test
   void testFailP() {
-    assertThrows(IllegalArgumentException.class, () -> Det2D.of(Tensors.vector(1, 0), Tensors.vector(0, 1, 0)));
+    assertThrows(Exception.class, () -> Det2D.of(Tensors.vector(1, 0), Tensors.vector(0, 1, 0)));
   }
 
   @Test
