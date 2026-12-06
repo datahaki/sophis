@@ -8,7 +8,6 @@ import java.util.Objects;
 import ch.alpine.sophis.flt.bm.BiinvariantMeanCenter;
 import ch.alpine.sophis.flt.ga.GeodesicCenter;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.img.ImageFilter;
@@ -54,6 +53,6 @@ public record CenterFilter(TensorUnaryOperator tensorUnaryOperator, int radius) 
       list.add(tensorUnaryOperator.apply(tensor.extract(index - delta, index + delta + 1)));
     }
     Integers.requireEquals(list.size(), tensor.length());
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

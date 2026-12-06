@@ -9,7 +9,6 @@ import java.util.List;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.ext.Integers;
@@ -57,7 +56,7 @@ public final class LaneRiesenfeldCurveSubdivision implements CurveOperator, Seri
       }
       tensor = value;
       Integers.requireEquals(list.size(), value.length());
-      value = Unprotect.using(list);
+      value = Tensor.wrap(list);
     }
     return value;
   }
@@ -83,7 +82,7 @@ public final class LaneRiesenfeldCurveSubdivision implements CurveOperator, Seri
         list.add(Last.of(tensor));
       tensor = value;
       Integers.requireEquals(list.size(), capacity);
-      value = Unprotect.using(list);
+      value = Tensor.wrap(list);
     }
     return value;
   }

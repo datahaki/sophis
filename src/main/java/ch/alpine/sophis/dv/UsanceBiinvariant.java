@@ -5,8 +5,8 @@ import java.util.Objects;
 
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophus.api.Manifold;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.gr.Mahalanobis;
@@ -39,7 +39,7 @@ class UsanceBiinvariant extends BiinvariantBase implements Genesis {
   @Override // from Biinvariant
   public Sedarim relative_distances(Tensor sequence) {
     Objects.requireNonNull(sequence);
-    return point -> origin(Slash.of(sequence, manifold().tangentSpace(point).vectorLog()));
+    return point -> origin(TensorMap.of(manifold().tangentSpace(point).vectorLog(), sequence));
   }
 
   @Override // from Biinvariant
@@ -56,7 +56,7 @@ class UsanceBiinvariant extends BiinvariantBase implements Genesis {
     Objects.requireNonNull(variogram);
     Objects.requireNonNull(sequence);
     return point -> {
-      Tensor levers = Slash.of(sequence, manifold().tangentSpace(point).vectorLog());
+      Tensor levers = TensorMap.of(manifold().tangentSpace(point).vectorLog(), sequence);
       Tensor target = NormalizeTotal.FUNCTION.apply(origin(levers).maps(variogram));
       return LagrangeCoordinates.of(levers, target);
     };

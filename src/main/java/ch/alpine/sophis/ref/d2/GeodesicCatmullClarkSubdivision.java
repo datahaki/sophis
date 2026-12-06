@@ -9,6 +9,7 @@ import ch.alpine.sophis.ref.d1.BSpline3CurveSubdivision;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 
 /** Reference:
@@ -81,7 +82,7 @@ public class GeodesicCatmullClarkSubdivision {
             geodesicSpace.split(eds, cen, Rational.of(1, 5)), //
             Rational.of(5, 4));
       }
-    Tensor tensor = Tensor.of(Arrays.stream(array).map(Unprotect::byRef));
+    Tensor tensor = Tensor.of(Arrays.stream(array).map(Tensors::byRef));
     /* assign border top bottom */
     tensor.set(curveOperator.string(grid.get(0)), 0);
     tensor.set(curveOperator.string(grid.get(rows - 1)), outr - 1);

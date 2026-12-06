@@ -9,7 +9,6 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Integers;
 
@@ -75,7 +74,7 @@ public class FourPointCurveSubdivision extends BSpline1CurveSubdivision {
       }
     }
     Integers.requireEquals(list.size(), 2 * length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   @Override // from CurveSubdivision
@@ -99,7 +98,7 @@ public class FourPointCurveSubdivision extends BSpline1CurveSubdivision {
     list.add(triple_hi(p, q, r));
     list.add(r);
     Integers.requireEquals(list.size(), capacity);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   /** @param p

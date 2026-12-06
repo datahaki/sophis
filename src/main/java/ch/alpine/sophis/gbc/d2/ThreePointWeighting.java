@@ -10,7 +10,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.nrm.Vector2Norm;
@@ -41,7 +40,7 @@ public record ThreePointWeighting(ThreePointScaling threePointScaling) implement
       list.add(threePointScaling.scale(diff, dens[index]));
     }
     Integers.requireEquals(list.size(), length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   private static Scalar forward(Tensor ofs1, Tensor ofs2) {

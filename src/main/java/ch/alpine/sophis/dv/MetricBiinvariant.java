@@ -10,8 +10,8 @@ import ch.alpine.sophus.api.TangentSpace;
 import ch.alpine.sophus.hs.gr.GrTangentSpace;
 import ch.alpine.sophus.hs.spd.SpdTangentSpace;
 import ch.alpine.sophus.math.FrobeniusForm;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.nrm.NormalizeTotal;
@@ -111,7 +111,7 @@ public class MetricBiinvariant extends BiinvariantBase {
   public Sedarim coordinate(ScalarUnaryOperator variogram, Tensor sequence) {
     Objects.requireNonNull(sequence);
     Objects.requireNonNull(variogram);
-    return point -> coordinate(variogram).origin(Slash.of(sequence, manifold().tangentSpace(point).vectorLog()));
+    return point -> coordinate(variogram).origin(TensorMap.of(manifold().tangentSpace(point).vectorLog(), sequence));
   }
 
   public Genesis coordinate(ScalarUnaryOperator variogram) {
@@ -124,7 +124,7 @@ public class MetricBiinvariant extends BiinvariantBase {
     Objects.requireNonNull(variogram);
     Objects.requireNonNull(sequence);
     return point -> {
-      Tensor levers = Slash.of(sequence, manifold().tangentSpace(point).vectorLog());
+      Tensor levers = TensorMap.of(manifold().tangentSpace(point).vectorLog(), sequence);
       return LagrangeCoordinates.of(levers, weighting(variogram).origin(levers));
     };
   }

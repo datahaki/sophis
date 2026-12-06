@@ -6,8 +6,8 @@ import java.util.List;
 
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Integers;
@@ -26,7 +26,7 @@ public enum Curvature2D implements CurveOperator {
 
     @Override
     protected Tensor petite(Tensor sequence) {
-      return Slash.of(sequence, EqualsReduce.A0) //
+      return TensorMap.of(EqualsReduce.A0, sequence) //
           .maps(Unprotect::zero_negateUnit);
     }
   };
@@ -46,7 +46,7 @@ public enum Curvature2D implements CurveOperator {
       }
     }
     Integers.requireEquals(list.size(), length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   /** @param points of the form {{p1x, p1y}, {p2x, p2y}, ..., {pNx, pNy}}

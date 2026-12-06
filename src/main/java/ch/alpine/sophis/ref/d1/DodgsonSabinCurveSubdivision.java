@@ -7,7 +7,6 @@ import java.util.List;
 
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Integers;
 
 /** 2005 Malcolm A. Sabin, Neil A. Dodgson:
@@ -34,7 +33,7 @@ public enum DodgsonSabinCurveSubdivision implements CurveOperator {
       list.add(DodgsonSabinHelper.midpoint(a, b, c, d));
     }
     Integers.requireEquals(list.size(), 2 * length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   @Override // from CurveSubdivision
@@ -61,6 +60,6 @@ public enum DodgsonSabinCurveSubdivision implements CurveOperator {
     list.add(DodgsonSabinHelper.midpoint(tensor.get(last), tensor.get(last - 1), tensor.get(last - 2)));
     list.add(tensor.get(last));
     Integers.requireEquals(list.size(), capacity);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

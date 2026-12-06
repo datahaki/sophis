@@ -2,8 +2,8 @@
 package ch.alpine.sophis.dv;
 
 import ch.alpine.sophus.api.Manifold;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 
 public record KrigingCoordinate(Manifold manifold, Kriging kriging, Tensor sequence) implements Sedarim {
   public static Sedarim barycentric(Manifold manifold, Sedarim sedarim, Tensor sequence) {
@@ -12,7 +12,7 @@ public record KrigingCoordinate(Manifold manifold, Kriging kriging, Tensor seque
 
   @Override
   public Tensor sunder(Tensor point) {
-    Tensor levers = Slash.of(sequence, manifold.tangentSpace(point).log());
+    Tensor levers = TensorMap.of(manifold.tangentSpace(point).log(), sequence);
     return WeightingToCoordinate.of(levers).apply(kriging.estimate(point));
   }
 }

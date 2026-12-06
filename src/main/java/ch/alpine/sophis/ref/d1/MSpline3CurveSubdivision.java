@@ -8,7 +8,6 @@ import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 
 /** cubic B-spline
  * 
@@ -26,11 +25,11 @@ public final class MSpline3CurveSubdivision extends RefiningBSpline3CurveSubdivi
 
   @Override // from GeodesicSpace
   public Tensor midpoint(Tensor q, Tensor r) {
-    return biinvariantMean.mean(Unprotect.byRef(q, r), MASK_MIDDLE);
+    return biinvariantMean.mean(Tensors.byRef(q, r), MASK_MIDDLE);
   }
 
   @Override // from AbstractBSpline3CurveSubdivision
   protected Tensor center(Tensor p, Tensor q, Tensor r) {
-    return biinvariantMean.mean(Unprotect.byRef(p, q, r), MASK_CENTER);
+    return biinvariantMean.mean(Tensors.byRef(p, q, r), MASK_CENTER);
   }
 }

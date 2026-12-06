@@ -12,7 +12,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Integers;
 
 /**  */
@@ -55,12 +54,12 @@ public class Hermite3Filter implements HermiteFilter {
       Tensor qv = q.get(1);
       Tensor rg = r.get(0);
       Tensor rv = r.get(1);
-      Tensor cg1 = biinvariantMean.mean(Unprotect.byRef(pg, qg, rg), CGW);
+      Tensor cg1 = biinvariantMean.mean(Tensors.byRef(pg, qg, rg), CGW);
       Tensor cg2 = pv.subtract(rv).divide(cgk);
       Tensor cg = lieGroup.combine(cg1, cg2);
       Tensor log = lieGroup.tangentSpace(pg).log(rg); // r - p
       Tensor cv1 = log.multiply(cvk);
-      Tensor cv2 = CVW.dot(Unprotect.byRef(pv, qv, rv));
+      Tensor cv2 = CVW.dot(Tensors.byRef(pv, qv, rv));
       Tensor cv = cv1.add(cv2);
       return Tensors.of(cg, cv);
     }
@@ -81,7 +80,7 @@ public class Hermite3Filter implements HermiteFilter {
         }
         list.add(q);
         Integers.requireEquals(length, list.size());
-        return control = Unprotect.using(list);
+        return control = Tensor.wrap(list);
       }
     }
   }

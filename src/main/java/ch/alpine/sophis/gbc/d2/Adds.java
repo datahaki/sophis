@@ -8,7 +8,6 @@ import java.util.function.Function;
 
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.Integers;
@@ -29,7 +28,7 @@ enum Adds {
       list.add(prev.add(prev = iterator.next()).multiply(Rational.HALF));
     list.add(prev.add(_1st).multiply(Rational.HALF));
     Integers.requireEquals(tensor.length(), list.size());
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   /** @param tensor non-empty
@@ -40,7 +39,7 @@ enum Adds {
     for (Tensor prev = Last.of(tensor); iterator.hasNext();)
       list.add(prev.add(prev = iterator.next()).multiply(Rational.HALF));
     Integers.requireEquals(tensor.length(), list.size());
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   // ---

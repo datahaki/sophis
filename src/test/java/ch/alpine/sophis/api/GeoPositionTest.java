@@ -6,8 +6,8 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.sophus.hs.s.Sphere;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.nrm.Vector2Norm;
@@ -29,7 +29,7 @@ class GeoPositionTest {
   void testRandom() {
     Tensor ps = RandomVariate.of(NormalDistribution.standard(), 30, 2);
     TensorUnaryOperator op = GeoPosition::of;
-    Slash.of(ps, op);
+    TensorMap.of(op, ps);
   }
 
   @Test

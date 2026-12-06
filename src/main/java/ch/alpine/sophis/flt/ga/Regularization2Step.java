@@ -10,7 +10,6 @@ import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.ext.Integers;
@@ -54,7 +53,7 @@ public record Regularization2Step(GeodesicSpace geodesicSpace, Scalar factor) im
     }
     list.add(average(prev, curr, tensor.get(0)));
     Integers.requireEquals(list.size(), tensor.length());
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   @Override
@@ -76,6 +75,6 @@ public record Regularization2Step(GeodesicSpace geodesicSpace, Scalar factor) im
     }
     list.add(curr.copy());
     Integers.requireEquals(list.size(), tensor.length());
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

@@ -8,7 +8,6 @@ import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.ext.Integers;
 
@@ -44,7 +43,7 @@ public class EightPointCurveSubdivision extends BSpline1CurveSubdivision {
       list.add(center(p, q, r, s, t, u, v, w));
     }
     Integers.requireEquals(list.size(), 2 * length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   private Tensor center(Tensor p, Tensor q, Tensor r, Tensor s, Tensor t, Tensor u, Tensor v, Tensor w) {

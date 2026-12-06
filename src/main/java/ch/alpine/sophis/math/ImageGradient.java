@@ -4,10 +4,10 @@ package ch.alpine.sophis.math;
 import java.util.List;
 
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Differences;
 import ch.alpine.tensor.alg.Dimensions;
-import ch.alpine.tensor.alg.TensorMap;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.lie.rot.Cross;
 

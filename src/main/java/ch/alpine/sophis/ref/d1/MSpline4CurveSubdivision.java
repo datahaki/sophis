@@ -8,7 +8,6 @@ import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.itp.BinaryAverage;
 
 public class MSpline4CurveSubdivision extends Dual3PointCurveSubdivision {
@@ -19,7 +18,7 @@ public class MSpline4CurveSubdivision extends Dual3PointCurveSubdivision {
    * @return */
   public static CurveOperator of(BiinvariantMean biinvariantMean) {
     BinaryAverage binaryAverage = (p, q, scalar) -> //
-    biinvariantMean.mean(Unprotect.byRef(p, q), Tensors.of(RealScalar.ONE.subtract(scalar), scalar));
+    biinvariantMean.mean(Tensors.byRef(p, q), Tensors.of(RealScalar.ONE.subtract(scalar), scalar));
     return new MSpline4CurveSubdivision(binaryAverage, biinvariantMean);
   }
 
@@ -33,11 +32,11 @@ public class MSpline4CurveSubdivision extends Dual3PointCurveSubdivision {
 
   @Override
   public Tensor lo(Tensor p, Tensor q, Tensor r) {
-    return biinvariantMean.mean(Unprotect.byRef(p, q, r), MASK_LO);
+    return biinvariantMean.mean(Tensors.byRef(p, q, r), MASK_LO);
   }
 
   @Override
   public Tensor hi(Tensor p, Tensor q, Tensor r) {
-    return biinvariantMean.mean(Unprotect.byRef(p, q, r), MASK_HI);
+    return biinvariantMean.mean(Tensors.byRef(p, q, r), MASK_HI);
   }
 }

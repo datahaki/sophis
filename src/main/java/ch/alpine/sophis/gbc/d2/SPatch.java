@@ -4,8 +4,8 @@ package ch.alpine.sophis.gbc.d2;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.OrderedQ;
@@ -71,12 +71,12 @@ public class SPatch implements Sedarim {
   }
 
   public Tensor getEmbed() {
-    return Slash.of(ls, this::embed);
+    return TensorMap.of(this::embed, ls);
   }
 
   @Override // from Sedarim
   public Tensor sunder(Tensor xy) {
-    Tensor levers = Slash.of(v, p -> p.subtract(xy));
+    Tensor levers = TensorMap.of(p -> p.subtract(xy), v);
     Tensor coords = genesis.origin(levers);
     Tensor matrix = Array.zeros(n, ls.length());
     for (int i = 0; i < n; ++i) {

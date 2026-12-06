@@ -8,7 +8,6 @@ import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.ext.Integers;
@@ -41,7 +40,7 @@ public class BSpline5CurveSubdivision extends BSpline3CurveSubdivision {
       list.add(center(p, p = q, q = r, r = tensor.get((index + 2) % length)));
     }
     Integers.requireEquals(list.size(), 2 * length);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   @Override // from CurveSubdivision
@@ -80,7 +79,7 @@ public class BSpline5CurveSubdivision extends BSpline3CurveSubdivision {
       list.add(q);
     }
     Integers.requireEquals(list.size(), capacity);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   // reposition of point q
