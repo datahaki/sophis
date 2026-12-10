@@ -62,7 +62,7 @@ class SpdBiinvariantTest {
     int len = 5 + random.nextInt(3);
     SpdNManifold spdNManifold = new SpdNManifold(d);
     RandomSampleInterface rsi = spdNManifold.randomSampleInterface();
-    Tensor sequence = RandomSample.of(rsi, len);
+    Tensor sequence = RandomSample.of(rsi, random, len);
     for (BarycentricCoordinate barycentricCoordinate : list()) {
       int index = random.nextInt(sequence.length());
       Tensor point = sequence.get(index);

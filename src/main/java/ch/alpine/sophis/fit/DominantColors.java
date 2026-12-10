@@ -21,15 +21,22 @@ import ch.alpine.tensor.sca.Round;
  * <a href="https://reference.wolfram.com/language/ref/DominantColors.html">DominantColors</a> */
 public enum DominantColors {
   ;
+  /** @param image
+   * @param k
+   * @return */
   public static Tensor of(Tensor image, int k) {
     return of(image, k, 32);
   }
 
+  /** @param image
+   * @param k
+   * @param quantize
+   * @return */
   public static Tensor of(Tensor image, int k, int quantize) {
     Biinvariant biinvariant = Biinvariants.METRIC.ofSafe(RGroup.INSTANCE);
     Scalar increment = RealScalar.of(quantize);
     ScalarUnaryOperator suo = Round.toMultipleOf(increment);
-    Tensor sequence = Tensor.of(Flatten.stream(image, 1).map(rgba -> rgba.extract(0, 3).maps(suo)));
+    Tensor sequence = Tensor.of(Flatten.stream(image, 1).map(rgba -> rgba.maps(suo)));
     Map<Tensor, Long> map = Tally.of(sequence);
     Tensor keys = Tensors.reserve(map.size());
     Tensor values = Tensors.reserve(map.size());
