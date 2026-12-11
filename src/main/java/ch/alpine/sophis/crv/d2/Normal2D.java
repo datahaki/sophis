@@ -16,7 +16,6 @@ public enum Normal2D implements CurveOperator {
 
   private static final TensorUnaryOperator NORMALIZE_UNLESS_ZERO = NormalizeUnlessZero.with(Vector2Norm::of);
   /** generic since normals are unitless */
-  private static final Tensor ZEROS = Array.zeros(2);
 
   /** @param points of the form {{p1x, p1y}, {p2x, p2y}, ..., {pNx, pNy}}
    * @return matrix of the form {{n1x, n1y}, {n2x, n2y}, ..., {nNx, nNy}} unitless */
@@ -25,26 +24,26 @@ public enum Normal2D implements CurveOperator {
     int length = points.length();
     Tensor normal = Tensors.reserve(length);
     if (2 < length) {
-      Tensor a = points.get(0);
-      Tensor b = points.get(1);
+      Tensor a = points.ref(0);
+      Tensor b = points.ref(1);
       normal.append(process(b.subtract(a)));
     } else //
     if (0 < length) {
       Integers.requireEquals(points.get(0).length(), 2);
-      normal.append(ZEROS);
+      normal.append(Array.zeros(2));
     }
     for (int index = 1; index < length - 1; ++index) {
-      Tensor a = points.get(index - 1);
-      Tensor c = points.get(index + 1);
+      Tensor a = points.ref(index - 1);
+      Tensor c = points.ref(index + 1);
       normal.append(process(c.subtract(a)));
     }
     if (2 < length) {
-      Tensor b = points.get(length - 2);
-      Tensor c = points.get(length - 1);
+      Tensor b = points.ref(length - 2);
+      Tensor c = points.ref(length - 1);
       normal.append(process(c.subtract(b)));
     } else //
     if (1 < length)
-      normal.append(ZEROS);
+      normal.append(Array.zeros(2));
     return normal;
   }
 
@@ -57,8 +56,8 @@ public enum Normal2D implements CurveOperator {
     // if (length == 1)
     // return Array.zeros(2);
     for (int i = 0; i < length; ++i) {
-      Tensor a = points.get(Math.floorMod(i - 1, length));
-      Tensor b = points.get(Math.floorMod(i + 1, length));
+      Tensor a = points.ref(Math.floorMod(i - 1, length));
+      Tensor b = points.ref(Math.floorMod(i + 1, length));
       normal.append(process(b.subtract(a)));
     }
     return normal;

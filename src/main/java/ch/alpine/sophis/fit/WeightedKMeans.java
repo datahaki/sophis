@@ -61,9 +61,9 @@ public class WeightedKMeans {
     Tensor weightPartition = partitionBy(weights);
     Tensor nextSeeds = Tensors.empty();
     for (int c = 0; c < pointPartition.length(); ++c) {
-      Tensor subset = pointPartition.get(c); // TODO use ref;
+      Tensor subset = pointPartition.ref(c);
       if (0 < subset.length())
-        nextSeeds.append(biinvariantMean.mean(subset, NormalizeTotal.FUNCTION.apply(weightPartition.get(c))));
+        nextSeeds.append(biinvariantMean.mean(subset, NormalizeTotal.FUNCTION.apply(weightPartition.ref(c))));
     }
     randomChoice(seeds.length() - nextSeeds.length()).forEach(nextSeeds::append);
     seeds = nextSeeds;

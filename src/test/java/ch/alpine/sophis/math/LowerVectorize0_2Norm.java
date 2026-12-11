@@ -35,7 +35,7 @@ public enum LowerVectorize0_2Norm implements TensorNorm {
     for (Tensor value : vector) {
       if (index == next)
         next += ++skip;
-      vn.append(++index == next ? value : value.multiply(SQRT2));
+      vn.append(++index == next ? value.copy() : value.multiply(SQRT2));
     }
     return Vector2Norm.of(vn);
   }
