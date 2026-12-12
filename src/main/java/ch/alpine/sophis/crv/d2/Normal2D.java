@@ -29,7 +29,7 @@ public enum Normal2D implements CurveOperator {
       normal.append(process(b.subtract(a)));
     } else //
     if (0 < length) {
-      Integers.requireEquals(points.get(0).length(), 2);
+      Integers.requireEquals(points.ref(0).length(), 2);
       normal.append(Array.zeros(2));
     }
     for (int index = 1; index < length - 1; ++index) {
