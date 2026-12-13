@@ -15,8 +15,8 @@ public enum Normal2D implements CurveOperator {
   INSTANCE;
 
   private static final TensorUnaryOperator NORMALIZE_UNLESS_ZERO = NormalizeUnlessZero.with(Vector2Norm::of);
-  /** generic since normals are unitless */
 
+  /** generic since normals are unitless */
   /** @param points of the form {{p1x, p1y}, {p2x, p2y}, ..., {pNx, pNy}}
    * @return matrix of the form {{n1x, n1y}, {n2x, n2y}, ..., {nNx, nNy}} unitless */
   @Override
