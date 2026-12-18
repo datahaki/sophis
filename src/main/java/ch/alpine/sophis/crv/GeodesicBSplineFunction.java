@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.OrderedQ;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.VectorQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.itp.BSplineFunction;
 import ch.alpine.tensor.itp.BSplineFunctionString;
 import ch.alpine.tensor.itp.BinaryAverage;

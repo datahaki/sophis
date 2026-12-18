@@ -6,6 +6,8 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Int;
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -13,8 +15,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.num.RandomPermutation;
 
 /** TODO API does not enforce mandatory initialization of class, i.e setSeeds */

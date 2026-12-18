@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.sophis.math;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.api.TensorNorm;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -8,7 +9,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.ExactScalarQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.nrm.FrobeniusNorm;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.sca.pow.Sqrt;

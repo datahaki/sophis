@@ -1,17 +1,15 @@
 // code by jph
 package ch.alpine.sophis.reg;
 
-import java.io.Serializable;
-
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.Clip;
 
 /** axis-aligned region of infinity extension in the direction of other axes */
-public class FreeBoundedIntervalRegion extends ImplicitFunctionRegion implements Serializable {
+public class FreeBoundedIntervalRegion extends ImplicitFunctionRegion {
   private final int index;
   private final Scalar semiwidth;
   private final Scalar center;

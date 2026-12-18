@@ -6,14 +6,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.chq.ScalarQ;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 /** geodesic average between 3 points for symmetric weight mask
  * {factor/2, 1-factor, factor/2}

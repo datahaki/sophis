@@ -3,10 +3,10 @@ package ch.alpine.sophis.decim;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.hs.HsLineDistance;
 import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
-import ch.alpine.tensor.ext.Serialization;
 
 class SymmetricLineDistanceTest {
   @Test

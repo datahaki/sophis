@@ -4,12 +4,12 @@ package ch.alpine.sophis.flt.bm;
 import java.util.Objects;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.sophis.win.UniformWindowSampler;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Cache;
 
 /** BiinvariantMeanCenter projects a sequence of points to their barycenter
  * with each point weighted as provided by an external function. */

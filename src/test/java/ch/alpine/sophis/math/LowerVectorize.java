@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.sophis.math;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.TensorRank;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.mat.AntisymmetricMatrixQ;
 import ch.alpine.tensor.mat.HermitianMatrixQ;
 import ch.alpine.tensor.mat.LowerTriangularize;

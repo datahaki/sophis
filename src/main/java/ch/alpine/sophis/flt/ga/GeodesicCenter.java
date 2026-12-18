@@ -5,6 +5,9 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.flt.CenterFilter;
 import ch.alpine.sophis.win.SymmetricVectorQ;
 import ch.alpine.sophis.win.UniformWindowSampler;
@@ -16,9 +19,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.itp.BinaryAverage;
 
 /** GeodesicCenter projects a sequence of points to their geodesic center

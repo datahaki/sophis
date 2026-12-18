@@ -4,6 +4,7 @@ package ch.alpine.sophis.gbc.d2;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.crv.d2.Det2D;
 import ch.alpine.tensor.RealScalar;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.nrm.Vector2Norm;
 
 /** Three-point homogeneous weights:

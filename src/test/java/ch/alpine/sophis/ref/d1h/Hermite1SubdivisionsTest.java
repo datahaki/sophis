@@ -8,12 +8,12 @@ import java.util.function.Function;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Serialization;
 
 class Hermite1SubdivisionsTest {
   @Test

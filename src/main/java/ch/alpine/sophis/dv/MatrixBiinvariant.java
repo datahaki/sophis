@@ -3,11 +3,11 @@ package ch.alpine.sophis.dv;
 
 import java.util.Objects;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.api.Manifold;
 import ch.alpine.sophus.api.TensorMetric;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 /** matrices are projection matrices, i.e. from the grassmann-manifold */
 abstract class MatrixBiinvariant extends BiinvariantBase implements TensorMetric {

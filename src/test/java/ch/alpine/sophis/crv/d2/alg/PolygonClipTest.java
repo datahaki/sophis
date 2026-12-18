@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophis.crv.d2.PolygonArea;
 import ch.alpine.sophis.hull.d2.ConvexHull2D;
 import ch.alpine.tensor.Rational;
@@ -24,7 +25,6 @@ import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.alg.Rotate;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ExactScalarQ;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 import ch.alpine.tensor.lie.rot.RotationMatrix;
 import ch.alpine.tensor.mat.HilbertMatrix;

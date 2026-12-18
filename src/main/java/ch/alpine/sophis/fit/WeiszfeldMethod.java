@@ -5,11 +5,11 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
 
+import ch.alpine.extern.ArgMin;
 import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ArgMin;
 import ch.alpine.tensor.nrm.AveragingWeights;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.nrm.Vector2Norm;

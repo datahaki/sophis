@@ -223,7 +223,7 @@ class Se2BiinvariantTest {
   @ParameterizedTest
   @MethodSource("barycentrics")
   void testProjection(BarycentricCoordinate barycentricCoordinate) {
-    RandomGenerator random = ThreadLocalRandom.current();
+    RandomGenerator random = new Random(42);
     Distribution distributiox = NormalDistribution.of(0, 0.1);
     Distribution distribution = NormalDistribution.of(0, 0.1);
     BiinvariantMean biinvariantMean = Se2CoveringGroup.INSTANCE.biinvariantMean();

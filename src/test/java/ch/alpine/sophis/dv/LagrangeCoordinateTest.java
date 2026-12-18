@@ -3,6 +3,7 @@ package ch.alpine.sophis.dv;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.var.InversePowerVariogram;
 import ch.alpine.sophus.bm.AffineVectorQ;
@@ -10,7 +11,6 @@ import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.chq.ExactTensorQ;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;

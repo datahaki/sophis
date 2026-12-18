@@ -1,7 +1,6 @@
 // code by ynager
 package ch.alpine.sophis.reg;
 
-import java.io.Serializable;
 import java.util.Objects;
 
 import ch.alpine.tensor.Scalar;
@@ -12,7 +11,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 
 /** interval region in R^1 */
-public class LinearRegion extends ImplicitRegionWithDistance implements Serializable {
+public class LinearRegion extends ImplicitRegionWithDistance {
   private final Scalar center;
   private final Scalar radius;
 

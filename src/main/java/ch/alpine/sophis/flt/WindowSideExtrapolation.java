@@ -4,6 +4,7 @@ package ch.alpine.sophis.flt;
 import java.io.Serializable;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.sophis.win.HalfWindowSampler;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Cache;
 
 /** BiinvariantMeanCenter projects a uniform sequence of points to their extrapolate
  * with each point weighted as provided by an external function. */

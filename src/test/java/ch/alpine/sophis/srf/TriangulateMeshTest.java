@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
 import ch.alpine.sophis.srf.io.PlyFormat;
-import ch.alpine.tensor.ext.ResourceData;
 
 class TriangulateMeshTest {
   @Test

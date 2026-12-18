@@ -3,6 +3,7 @@ package ch.alpine.sophis.gbc.d2;
 
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.crv.d2.alg.OriginEnclosureQ;
 import ch.alpine.tensor.DoubleScalar;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.chq.FiniteTensorQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Sign;

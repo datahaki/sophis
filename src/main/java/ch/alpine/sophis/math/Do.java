@@ -3,7 +3,7 @@ package ch.alpine.sophis.math;
 
 import java.util.function.Supplier;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** used to perform n-number of iterations
  * 

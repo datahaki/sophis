@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
 import ch.alpine.sophis.srf.SurfaceMesh;
-import ch.alpine.tensor.ext.ResourceData;
 
 class PlyFormatTest {
   @Test

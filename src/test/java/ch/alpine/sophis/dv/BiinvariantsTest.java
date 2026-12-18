@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophis.var.InversePowerVariogram;
 import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Serialization;
 
 class BiinvariantsTest {
   @ParameterizedTest

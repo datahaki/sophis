@@ -3,10 +3,10 @@ package ch.alpine.sophis.ref.d1h;
 
 import java.io.IOException;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 enum RnHermite2SubdivisionDemo {

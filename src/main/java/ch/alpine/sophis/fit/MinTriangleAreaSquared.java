@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.sophis.fit;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -10,7 +11,6 @@ import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.ConstantArray;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.rot.Cross;
 import ch.alpine.tensor.mat.pi.LagrangeMultiplier;
 import ch.alpine.tensor.nrm.NormalizeTotal;

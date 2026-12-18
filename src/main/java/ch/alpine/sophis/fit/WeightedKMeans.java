@@ -5,6 +5,8 @@ import java.util.Objects;
 import java.util.random.RandomGenerator;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Int;
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
@@ -12,8 +14,6 @@ import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 
 public class WeightedKMeans {

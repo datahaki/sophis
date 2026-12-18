@@ -3,10 +3,10 @@ package ch.alpine.sophis.crv;
 
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.itp.BernsteinBasis;
 
 public enum BezierCurve {

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.RealScalar;
@@ -14,7 +15,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.chq.ScalarQ;
-import ch.alpine.tensor.ext.Integers;
 
 /** dual scheme */
 public class Dual4PointCurveSubdivision implements CurveOperator, Serializable {

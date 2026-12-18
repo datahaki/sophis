@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.sophis.dv;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
 import ch.alpine.sophus.lie.se2.Se2Skew;
 import ch.alpine.tensor.RealScalar;
@@ -8,7 +9,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.re.LinearSolve;
 
 /** Remark:

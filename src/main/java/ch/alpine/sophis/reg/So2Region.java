@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.sophis.reg;
 
-import java.io.Serializable;
 import java.util.Objects;
 
 import ch.alpine.tensor.Scalar;
@@ -13,7 +12,7 @@ import ch.alpine.tensor.sca.Mod;
 import ch.alpine.tensor.sca.Sign;
 
 /** region describes a section of the unit circle */
-public final class So2Region extends ImplicitRegionWithDistance implements Serializable {
+public final class So2Region extends ImplicitRegionWithDistance {
   /** @param center angular destination
    * @param radius tolerance non-negative */
   public static So2Region periodic(Scalar center, Scalar radius) {

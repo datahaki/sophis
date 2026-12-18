@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.sophis.hull.d2;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.crv.d2.Det2D;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 enum StaticHelper {
   ;

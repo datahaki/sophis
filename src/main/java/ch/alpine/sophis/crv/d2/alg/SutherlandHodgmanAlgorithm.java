@@ -4,6 +4,7 @@ package ch.alpine.sophis.crv.d2.alg;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophis.crv.d2.Det2D;
 import ch.alpine.sophis.crv.d2.PolyclipResult;
 import ch.alpine.sophis.hull.d2.ConvexPolygonQ;
@@ -13,7 +14,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Sign;
 

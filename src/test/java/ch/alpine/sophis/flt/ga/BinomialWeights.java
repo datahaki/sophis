@@ -3,9 +3,9 @@ package ch.alpine.sophis.flt.ga;
 
 import java.util.function.Function;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Binomial;
 import ch.alpine.tensor.sca.pow.Power;
 

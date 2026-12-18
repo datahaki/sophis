@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import ch.alpine.extern.ResourceData;
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophis.SurfaceMeshExamples;
 import ch.alpine.sophis.hull.d3.ConvexHull3D;
 import ch.alpine.sophis.srf.SurfaceMesh;
@@ -21,8 +23,6 @@ import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.chq.ExactTensorQ;
-import ch.alpine.tensor.ext.ResourceData;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.red.Mean;
 
 class CatmullClarkRefinementTest {

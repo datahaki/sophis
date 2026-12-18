@@ -1,8 +1,6 @@
 // code by jph
 package ch.alpine.sophis.reg;
 
-import java.io.Serializable;
-
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -10,7 +8,7 @@ import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;
 
 /** region in R^n */
-public class HyperplaneRegion extends ImplicitFunctionRegion implements Serializable {
+public class HyperplaneRegion extends ImplicitFunctionRegion {
   /** orthogonal is normalized to have Euclidean length 1
    * 
    * @param orthogonal is orthogonal to hyperplane pointing outside

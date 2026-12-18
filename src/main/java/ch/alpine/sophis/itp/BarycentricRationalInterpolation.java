@@ -3,6 +3,7 @@ package ch.alpine.sophis.itp;
 
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.OrderedQ;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.ScalarArray;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.sca.ply.InterpolatingPolynomial;

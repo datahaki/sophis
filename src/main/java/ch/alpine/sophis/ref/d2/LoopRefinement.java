@@ -3,12 +3,12 @@ package ch.alpine.sophis.ref.d2;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.srf.MeshStructure;
 import ch.alpine.sophis.srf.SurfaceMesh;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.Integers;
 
 public record LoopRefinement(BiinvariantMean biinvariantMean) //
     implements SurfaceMeshRefinement, Serializable {

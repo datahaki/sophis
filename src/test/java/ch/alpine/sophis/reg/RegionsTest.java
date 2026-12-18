@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.extern.Serialization;
 
 class RegionsTest {
   @Test

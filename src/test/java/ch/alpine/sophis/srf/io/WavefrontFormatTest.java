@@ -12,13 +12,13 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ReadLine;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.chq.ExactTensorQ;
-import ch.alpine.tensor.ext.ReadLine;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.red.Max;
 

@@ -7,13 +7,13 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
 import ch.alpine.sophis.SurfaceMeshExamples;
 import ch.alpine.sophis.ref.d2.DooSabinRefinement;
 import ch.alpine.sophis.ref.d2.SurfaceMeshRefinement;
 import ch.alpine.sophis.srf.io.PlyFormat;
 import ch.alpine.sophus.bm.LinearBiinvariantMean;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.ResourceData;
 
 class MeshStructureTest {
   @Test

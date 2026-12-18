@@ -1,12 +1,14 @@
 // code by gjoel
 package ch.alpine.sophis.ts;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophis.crv.dub.DubinsPathComparators;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -14,7 +16,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.qty.Quantity;
 
@@ -91,7 +92,7 @@ class DubinsTransitionSpaceTest {
 
   @Test
   void testComparatorFail() {
-    new DubinsTransitionSpace(RealScalar.of(1.0), DubinsPathComparators.LENGTH);
+    assertDoesNotThrow(() -> new DubinsTransitionSpace(RealScalar.of(1.0), DubinsPathComparators.LENGTH));
     assertThrows(Exception.class, () -> new DubinsTransitionSpace(RealScalar.of(1.0), null));
   }
 }

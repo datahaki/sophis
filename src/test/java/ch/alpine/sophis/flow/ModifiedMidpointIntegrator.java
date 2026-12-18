@@ -3,10 +3,10 @@ package ch.alpine.sophis.flow;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** Numerical Recipes 3rd Edition Section 17.3.1
  * 

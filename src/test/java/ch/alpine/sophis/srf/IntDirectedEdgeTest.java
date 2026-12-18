@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.extern.Serialization;
 
 class IntDirectedEdgeTest {
   @Test

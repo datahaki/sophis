@@ -3,11 +3,11 @@ package ch.alpine.sophis.dv;
 
 import java.util.List;
 
+import ch.alpine.extern.Int;
 import ch.alpine.sophus.api.Manifold;
 import ch.alpine.sophus.api.TangentSpace;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.mat.gr.Mahalanobis;
 
 /** The evaluation of garden distances for a fixed set of landmarks is very efficient,

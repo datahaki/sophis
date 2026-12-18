@@ -1,9 +1,9 @@
 // code by bapaden and jph
 package ch.alpine.sophis.flow;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Join;
-import ch.alpine.tensor.ext.Integers;
 
 /** the name "single" hints that if the state is (position) then control u acts as (velocity).
  * 

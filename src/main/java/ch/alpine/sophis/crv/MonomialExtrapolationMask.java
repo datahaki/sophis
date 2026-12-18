@@ -4,10 +4,10 @@ package ch.alpine.sophis.crv;
 import java.io.Serializable;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Binomial;
 
 /** the weights follow from a linear system of equations with entries

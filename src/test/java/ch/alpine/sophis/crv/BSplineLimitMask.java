@@ -3,11 +3,11 @@ package ch.alpine.sophis.crv;
 
 import java.util.function.Function;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.rn.RGroup;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.UnitVector;
-import ch.alpine.tensor.ext.Integers;
 
 /** function defined for positive odd integers
  * 

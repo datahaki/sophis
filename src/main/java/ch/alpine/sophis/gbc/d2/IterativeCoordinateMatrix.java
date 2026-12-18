@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.sophis.gbc.d2;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.Chop;

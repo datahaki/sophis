@@ -4,13 +4,13 @@ package ch.alpine.sophis.crv.d2;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.red.EqualsReduce;
 import ch.alpine.tensor.sca.ply.TripleReduceExtrapolation;
 

@@ -5,11 +5,11 @@ import java.awt.image.BufferedImage;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.VectorQ;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.mat.MatrixQ;
 

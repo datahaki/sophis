@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.flt.bm.BiinvariantMeanCenter;
 import ch.alpine.sophis.flt.ga.GeodesicCenter;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.img.ImageFilter;
 
 /** CenterFilter uses <em>odd</em> number of elements from the signal always.

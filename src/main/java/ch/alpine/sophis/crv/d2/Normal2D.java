@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.sophis.crv.d2;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.lie.rot.Cross;
 import ch.alpine.tensor.nrm.NormalizeUnlessZero;
 import ch.alpine.tensor.nrm.Vector2Norm;

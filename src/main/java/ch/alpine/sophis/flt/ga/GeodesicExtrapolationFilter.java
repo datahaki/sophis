@@ -3,13 +3,13 @@ package ch.alpine.sophis.flt.ga;
 
 import java.util.Objects;
 
+import ch.alpine.extern.BoundedLinkedList;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.BoundedLinkedList;
 import ch.alpine.tensor.itp.BinaryAverage;
 
 public class GeodesicExtrapolationFilter implements TensorUnaryOperator {
