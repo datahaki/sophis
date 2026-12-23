@@ -31,11 +31,11 @@ public enum Hermite2Subdivisions {
    * by Conti, Huening, 2018, p. 14
    * 
    * @param homogeneousSpace
-   * @param hermiteLoParam
+   * @param hermiteLoConfig
    * @return */
-  public static HermiteSubdivision of(HomogeneousSpace homogeneousSpace, HermiteLoConfig hermiteLoParam) {
-    Scalar lambda = hermiteLoParam.lambda();
-    Scalar mu = hermiteLoParam.mu();
+  public static HermiteSubdivision of(HomogeneousSpace homogeneousSpace, HermiteLoConfig hermiteLoConfig) {
+    Scalar lambda = hermiteLoConfig.lambda();
+    Scalar mu = hermiteLoConfig.mu();
     Scalar an2_11 = RealScalar.TWO.add(Times.of(RealScalar.of(4), lambda, RealScalar.ONE.subtract(mu)));
     Scalar an2_12 = Times.of(RealScalar.TWO, lambda, RealScalar.TWO.add(mu));
     Scalar an2_21 = Polynomial.of(Tensors.vector(4, -2, -2)).apply(mu);

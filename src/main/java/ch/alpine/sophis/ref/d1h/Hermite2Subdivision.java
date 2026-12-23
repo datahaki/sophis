@@ -18,8 +18,11 @@ import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 
 /** Merrien interpolatory Hermite subdivision scheme of order two
- * implementation for R^n */
-public class Hermite2Subdivision implements HermiteSubdivision, Serializable {
+ * implementation for R^n
+ * 
+ * starting with L elements non-cyclic subdivision after n rounds of
+ * subdivision the number of elements is 2 + 2^n (L - 2) */
+class Hermite2Subdivision implements HermiteSubdivision, Serializable {
   private final HomogeneousSpace homogeneousSpace;
   private final HsTransport hsTransport;
   private final Scalar lgg;

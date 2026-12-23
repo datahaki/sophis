@@ -36,14 +36,14 @@ public enum Hermite1Subdivisions {
    * by Conti, Merrien, Romani, 2015, p. 11, H1[lambda, mu]
    * 
    * @param homogeneousSpace
-   * @param hermiteLoParam
+   * @param hermiteLoConfig
    * @return */
-  public static HermiteSubdivision of(HomogeneousSpace homogeneousSpace, HermiteLoConfig hermiteLoParam) {
+  public static HermiteSubdivision of(HomogeneousSpace homogeneousSpace, HermiteLoConfig hermiteLoConfig) {
     return new Hermite1Subdivision( //
         homogeneousSpace, //
-        hermiteLoParam.lambda(), //
-        RealScalar.ONE.subtract(hermiteLoParam.mu()).multiply(Rational.HALF), //
-        hermiteLoParam.mu().multiply(_1_4));
+        hermiteLoConfig.lambda(), //
+        RealScalar.ONE.subtract(hermiteLoConfig.mu()).multiply(Rational.HALF), //
+        hermiteLoConfig.mu().multiply(_1_4));
   }
 
   /** lambda == -1/8

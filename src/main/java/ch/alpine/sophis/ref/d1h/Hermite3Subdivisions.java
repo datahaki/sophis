@@ -63,12 +63,12 @@ public enum Hermite3Subdivisions {
    * 
    * @param homogeneousSpace
    * @param chop
-   * @param hermiteHiParam
+   * @param hermiteHiConfig
    * @return */
   public static Hermite3Subdivision of( //
-      HomogeneousSpace homogeneousSpace, Chop chop, HermiteHiConfig hermiteHiParam) {
-    Scalar theta = hermiteHiParam.theta();
-    Scalar omega = hermiteHiParam.omega();
+      HomogeneousSpace homogeneousSpace, Chop chop, HermiteHiConfig hermiteHiConfig) {
+    Scalar theta = hermiteHiConfig.theta();
+    Scalar omega = hermiteHiConfig.omega();
     return _create(homogeneousSpace, chop, //
         Tensors.of(theta, RealScalar.ONE.subtract(theta.add(theta)), theta), //
         Rational.of(-1, 8), Rational.of(3, 4), Rational.of(-1, 8), //

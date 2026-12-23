@@ -15,7 +15,10 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 
-public class Hermite1Subdivision implements HermiteSubdivision, Serializable {
+/** starting with a sequence of L after n rounds of non-cyclic subdivision
+ * the result has length
+ * 2^n (L - 1) + 1 */
+class Hermite1Subdivision implements HermiteSubdivision, Serializable {
   private final HomogeneousSpace homogeneousSpace;
   private final HsTransport hsTransport;
   private final Scalar lgv;

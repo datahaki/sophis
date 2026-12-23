@@ -18,7 +18,7 @@ import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 
-public class Hermite3Subdivision implements HermiteSubdivision, Serializable {
+class Hermite3Subdivision implements HermiteSubdivision, Serializable {
   /** midpoint group element contribution from group elements
    * factor in position (1, 1) of matrices A(-1) A(1)
    * with same sign and equal to 1/2 */
