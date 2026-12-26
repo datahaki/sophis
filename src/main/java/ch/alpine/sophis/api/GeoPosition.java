@@ -5,7 +5,6 @@ import ch.alpine.sophus.lie.so.So3Exponential;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.Dot;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.qty.Quantity;
@@ -32,11 +31,17 @@ public enum GeoPosition {
    * @return vector of length 3 as point on unit sphere S^2 */
   public static Tensor of(Tensor lon_lat) {
     VectorQ.requireLength(lon_lat, 2);
-    lon_lat = lon_lat.maps(UnitSystem.SI());
-    Scalar lon = lon_lat.Get(0);
+    return rotation(lon_lat.Get(0), lon_lat.Get(1)).dot(UnitVector.of(3, 2));
+  }
+
+  /** @param lon
+   * @param lat
+   * @return */
+  public static Tensor rotation(Scalar lon, Scalar lat) {
+    lon = UnitSystem.SI().apply(lon);
     Tensor rot2 = So3Exponential.vectorExp(Tensors.of(lon.zero(), lon, lon.zero()));
-    Scalar lat = lon_lat.Get(1);
+    lat = UnitSystem.SI().apply(lat);
     Tensor rot1 = So3Exponential.vectorExp(Tensors.of(lat.negate(), lat.zero(), lat.zero()));
-    return Dot.of(rot2, rot1, UnitVector.of(3, 2));
+    return rot2.dot(rot1);
   }
 }
