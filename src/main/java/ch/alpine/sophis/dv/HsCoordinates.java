@@ -6,9 +6,9 @@ import java.util.Objects;
 
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophus.api.Manifold;
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.chq.DeterminateTensorQ;
 
 /** Examples:

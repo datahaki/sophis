@@ -54,5 +54,9 @@ public abstract class LinearRefinement implements SurfaceMeshRefinement, Seriali
     return out;
   }
 
+  /** @param surfaceMesh
+   * @param face
+   * @param list
+   * @param out */
   protected abstract void handle(SurfaceMesh surfaceMesh, int[] face, List<Integer> list, SurfaceMesh out);
 }

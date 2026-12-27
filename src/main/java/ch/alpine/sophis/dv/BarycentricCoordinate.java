@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.sophis.dv;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.AffineVectorQ;
 
 /** The barycentric coordinate is the "INVERSE" of computing a weighted average.
  * 

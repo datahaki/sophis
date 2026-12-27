@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.sophis.fit;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.mat.TransposeMatrixDot;
 import ch.alpine.tensor.mat.pd.Orthogonalize;
 import ch.alpine.tensor.red.Mean;

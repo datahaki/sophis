@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.sophis.dv;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.UnitVector;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.jet.AffineAppend;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.mat.pi.LagrangeMultiplier;

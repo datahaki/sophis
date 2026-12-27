@@ -12,7 +12,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import ch.alpine.sophis.var.InversePowerVariogram;
 import ch.alpine.sophus.api.MetricManifold;
 import ch.alpine.sophus.api.TangentSpace;
-import ch.alpine.sophus.bm.AffineVectorQ;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.sophus.hs.SpecificHomogeneousSpace;
 import ch.alpine.sophus.hs.gr.Grassmannian;
 import ch.alpine.sophus.hs.h.Hyperboloid;
@@ -31,6 +31,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.num.Pi;
@@ -81,7 +82,7 @@ class UsanceCoordinateTest {
     Tensor levers = TensorMap.of(tangentSpace.vectorLog(), sequence);
     Tensor residual = weights.dot(levers);
     Tolerance.CHOP.requireAllZero(residual);
-    Optional<Tensor> optional = homogeneousSpace.biinvariantMean().optional(sequence, weights);
+    Optional<Tensor> optional = new OptionalBiinvariantMean(homogeneousSpace.biinvariantMean()).attempt(sequence, weights);
     if (optional.isPresent())
       Tolerance.CHOP.requireClose(p, optional.orElseThrow());
   }

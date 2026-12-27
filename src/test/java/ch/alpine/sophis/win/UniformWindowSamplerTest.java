@@ -11,11 +11,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Chop;

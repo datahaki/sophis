@@ -8,6 +8,7 @@ import java.util.function.UnaryOperator;
 
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.sophus.bm.BiinvariantMean;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.nrm.AveragingWeights;
 import ch.alpine.tensor.nrm.NormalizeTotal;
@@ -44,7 +45,7 @@ public record HsWeiszfeldMethod(BiinvariantMean biinvariantMean, Sedarim sedarim
     Tensor prev = null;
     Tensor weights = AveragingWeights.of(sequence.length());
     for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
-      Optional<Tensor> optional = biinvariantMean.optional(sequence, NormalizeTotal.FUNCTION.apply(unaryOperator.apply(weights)));
+      Optional<Tensor> optional = new OptionalBiinvariantMean(biinvariantMean).attempt(sequence, NormalizeTotal.FUNCTION.apply(unaryOperator.apply(weights)));
       if (optional.isEmpty())
         return optional;
       Tensor next = optional.orElseThrow();

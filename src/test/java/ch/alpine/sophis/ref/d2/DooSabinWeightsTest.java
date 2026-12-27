@@ -3,8 +3,8 @@ package ch.alpine.sophis.ref.d2;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.sca.Chop;
 
 class DooSabinWeightsTest {

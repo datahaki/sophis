@@ -7,7 +7,6 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.MeanDefect;
 import ch.alpine.sophus.hs.s.SnManifold;
 import ch.alpine.sophus.lie.so.So3Exponential;
@@ -17,6 +16,7 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.alg.VectorQ;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.nrm.Vector2Norm;

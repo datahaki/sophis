@@ -8,11 +8,11 @@ import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.sophis.var.InversePowerVariogram;
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.hs.spd.SpdManifold;
 import ch.alpine.sophus.hs.spd.SpdNManifold;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.pdf.RandomSample;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
