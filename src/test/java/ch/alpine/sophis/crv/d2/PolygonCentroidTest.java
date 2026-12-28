@@ -45,8 +45,8 @@ class PolygonCentroidTest {
       Tensor r12 = PolygonClip.of(poly1).apply(poly2);
       Tensor r21 = PolygonClip.of(poly2).apply(poly1);
       if (r12.length() != r21.length()) {
-        System.out.println(poly1);
-        System.out.println(poly2);
+        IO.println(poly1);
+        IO.println(poly2);
         fail();
       }
       Chop._10.requireClose(PolygonArea.of(r12), PolygonArea.of(r21));

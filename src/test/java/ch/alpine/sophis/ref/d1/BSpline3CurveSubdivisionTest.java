@@ -122,14 +122,14 @@ class BSpline3CurveSubdivisionTest {
       Timing timing = Timing.started();
       bs = Nest.of(curveOperator::string, tensor, depth);
       timing.stop();
-      // System.out.println("bs=" + timing.seconds());
+      // IO.println("bs=" + timing.seconds());
     }
     {
       CurveOperator curveOperator = LaneRiesenfeldCurveSubdivision.of(RGroup.INSTANCE, 3);
       Timing timing = Timing.started();
       lr = Nest.of(curveOperator::string, tensor, depth);
       timing.stop();
-      // System.out.println("lr=" + timing.seconds());
+      // IO.println("lr=" + timing.seconds());
     }
     Chop._10.requireClose(bs, lr);
   }
@@ -146,17 +146,17 @@ class BSpline3CurveSubdivisionTest {
       Timing timing = Timing.started();
       bs = Nest.of(curveOperator::string, tensor, depth);
       timing.stop();
-      // System.out.println("bs=" + timing.seconds());
+      // IO.println("bs=" + timing.seconds());
     }
     {
       CurveOperator curveOperator = LaneRiesenfeldCurveSubdivision.of(Se2CoveringGroup.INSTANCE, 3);
       Timing timing = Timing.started();
       lr = Nest.of(curveOperator::string, tensor, depth);
       timing.stop();
-      // System.out.println("lr=" + timing.seconds());
+      // IO.println("lr=" + timing.seconds());
     }
     Chop._10.requireClose(bs, lr);
-    // System.out.println(bs.subtract(lr).map(Scalar::abs).flatten(-1).reduce(Max::of).get());
+    // IO.println(bs.subtract(lr).map(Scalar::abs).flatten(-1).reduce(Max::of).get());
   }
 
   @Test

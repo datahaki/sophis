@@ -24,7 +24,7 @@ class RnHermite1SubdivisionTest {
     assertEquals(iterate, expect);
     ExactTensorQ.require(iterate);
     iterate = hermiteSubdivision.iterate();
-    // System.out.println(iterate);
+    // IO.println(iterate);
     String string = "{{0, 0}, {5/32, 9/8}, {1/2, 3/2}, {27/32, 9/8}, {1, 0}, {57/64, -13/16}, {5/8, -5/4}, {19/64, -21/16}, {0, -1}, {-9/64, -3/16}, {-1/8, 1/4}, {-3/64, 5/16}, {0, 0}}";
     assertEquals(iterate, Tensors.fromString(string));
     ExactTensorQ.require(iterate);

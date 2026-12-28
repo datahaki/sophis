@@ -130,12 +130,12 @@ class QuickHull3D {
       addPointToHull(eyeVtx);
       cnt++;
       if (debug)
-        System.out.println("iteration " + cnt + " done");
+        IO.println("iteration " + cnt + " done");
     }
     /* remove inactive faces and mark active vertices */
     faces.removeIf(face -> face.mark != Face.VISIBLE);
     if (debug)
-      System.out.println("hull done");
+      IO.println("hull done");
   }
 
   /** Returns true if debugging is enabled.
@@ -331,11 +331,11 @@ class QuickHull3D {
     if (Scalars.lessEquals(Abs.FUNCTION.apply(maxDist), tolerance.multiply(RealScalar.of(100))))
       throw new IllegalArgumentException("Input points appear to be coplanar");
     if (debug) {
-      System.out.println("initial vertices:");
-      System.out.println(vtx[0].index + ": " + vtx[0].pnt);
-      System.out.println(vtx[1].index + ": " + vtx[1].pnt);
-      System.out.println(vtx[2].index + ": " + vtx[2].pnt);
-      System.out.println(vtx[3].index + ": " + vtx[3].pnt);
+      IO.println("initial vertices:");
+      IO.println(vtx[0].index + ": " + vtx[0].pnt);
+      IO.println(vtx[1].index + ": " + vtx[1].pnt);
+      IO.println(vtx[2].index + ": " + vtx[2].pnt);
+      IO.println(vtx[3].index + ": " + vtx[3].pnt);
     }
     Face[] tris = new Face[4];
     if (Scalars.lessThan((Scalar) vtx[3].pnt.dot(nrml), d0)) {
@@ -410,11 +410,11 @@ class QuickHull3D {
       if (maxFace != null) {
         addPointToFace(vtx, maxFace);
         if (debug) {
-          System.out.println("CLAIMED BY " + maxFace.getVertexString());
+          IO.println("CLAIMED BY " + maxFace.getVertexString());
         }
       } else {
         if (debug) {
-          System.out.println("DISCARDED");
+          IO.println("DISCARDED");
         }
       }
     }
@@ -471,11 +471,11 @@ class QuickHull3D {
       }
       if (merge) {
         if (debug)
-          System.out.println("  merging " + face.getVertexString() + "  and  " + oppFace.getVertexString());
+          IO.println("  merging " + face.getVertexString() + "  and  " + oppFace.getVertexString());
         for (Face discardedFace : face.mergeAdjacentFace(hedge))
           deleteFacePoints(discardedFace, face);
         if (debug)
-          System.out.println("  result: " + face.getVertexString());
+          IO.println("  result: " + face.getVertexString());
         return true;
       }
       hedge = hedge.next();
@@ -489,7 +489,7 @@ class QuickHull3D {
     deleteFacePoints(face, null);
     face.mark = Face.DELETED;
     if (debug)
-      System.out.println("  visiting face " + face.getVertexString());
+      IO.println("  visiting face " + face.getVertexString());
     HalfEdge edge;
     if (edge0 == null) {
       edge0 = face.getEdge(0);
@@ -504,7 +504,7 @@ class QuickHull3D {
         else {
           horizon.add(edge);
           if (debug)
-            System.out.println("  adding horizon edge " + edge.getVertexString());
+            IO.println("  adding horizon edge " + edge.getVertexString());
         }
       }
       edge = edge.next();
@@ -525,7 +525,7 @@ class QuickHull3D {
     for (HalfEdge horizonHe : horizon) {
       HalfEdge hedgeSide = addAdjoiningFace(eyeVtx, horizonHe);
       if (debug)
-        System.out.println("new face: " + hedgeSide.face.getVertexString());
+        IO.println("new face: " + hedgeSide.face.getVertexString());
       if (hedgeSidePrev != null)
         hedgeSide.next().setOpposite(hedgeSidePrev);
       else
@@ -560,8 +560,8 @@ class QuickHull3D {
     List<HalfEdge> horizon = new ArrayList<>(16);
     unclaimed.clear();
     if (debug) {
-      System.out.println("Adding point: " + eyeVtx.index);
-      System.out.println(" which is " + eyeVtx.face.distanceToPlane(eyeVtx.pnt) + " above face " + eyeVtx.face.getVertexString());
+      IO.println("Adding point: " + eyeVtx.index);
+      IO.println(" which is " + eyeVtx.face.distanceToPlane(eyeVtx.pnt) + " above face " + eyeVtx.face.getVertexString());
     }
     removePointFromFace(eyeVtx, eyeVtx.face);
     calculateHorizon(eyeVtx.pnt, null, eyeVtx.face, horizon);

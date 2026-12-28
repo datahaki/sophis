@@ -20,8 +20,8 @@ class BSplineLimitMatrixTest {
         ExactTensorQ.require(tensor);
         StochasticMatrixQ.INSTANCE.require(tensor);
         StochasticMatrixQ.INSTANCE.require(Inverse.of(tensor));
-        // System.out.println("n=" + n + " degree=" + degree);
-        // System.out.println(Pretty.of(tensor));
+        // IO.println("n=" + n + " degree=" + degree);
+        // IO.println(Pretty.of(tensor));
       }
   }
 

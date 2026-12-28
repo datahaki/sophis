@@ -30,7 +30,7 @@ class SPatchTest {
         Tensor rep = Tensors.vector(i, j);
         int basis = sPatch.basis(rep);
         Integers.requirePositiveOrZero(basis);
-        // System.out.println(sPatch.embed(rep));
+        // IO.println(sPatch.embed(rep));
       }
     }
     for (Tensor xy : RandomVariate.of(UniformDistribution.of(-1, 1), 40, 2)) {

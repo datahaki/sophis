@@ -51,7 +51,7 @@ class SpdBiinvariantTest {
       } catch (Exception exception) {
         ++fail;
       }
-    // System.out.println(fail);
+    // IO.println(fail);
     assertTrue(fail < 4);
   }
 

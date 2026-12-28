@@ -71,7 +71,7 @@ public enum Amplifiers {
         Scalar var = MeanDeviation.ofVector(errors);
         Tensor temp = errors.divide(var);
         // tuo.apply(errors);
-        // System.out.println(temp);
+        // IO.println(temp);
         return FiniteTensorQ.of(temp) ? temp : ConstantArray.of(RealScalar.ONE, errors.length());
       };
     }

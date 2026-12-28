@@ -45,7 +45,7 @@ class RidgeRegressionTest {
           Tensor all = Tensor.of(sequence.stream().map(tensorMapping));
           Tensor one = tensorMapping.apply(point);
           ridgeRegression.new Form2(all, one).leverages();
-          // System.out.println(Chop._05.close(l1, l2));
+          // IO.println(Chop._05.close(l1, l2));
         }
       }
     }

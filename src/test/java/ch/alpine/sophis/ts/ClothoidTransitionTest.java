@@ -55,8 +55,8 @@ class ClothoidTransitionTest {
     Tensor end = Tensors.vector(0, 0, 0);
     Clothoid clothoid = CLOTHOID_BUILDER.curve(start, end);
     LagrangeQuadraticD lagrangeQuadraticD = clothoid.curvature();
-    // System.out.println(lagrangeQuadraticD.apply(RealScalar.ZERO));
-    // System.out.println(lagrangeQuadraticD.apply(RealScalar.ONE));
+    // IO.println(lagrangeQuadraticD.apply(RealScalar.ZERO));
+    // IO.println(lagrangeQuadraticD.apply(RealScalar.ONE));
     assertTrue(lagrangeQuadraticD.isZero(Tolerance.CHOP));
     Tensor vector = ClothoidSampler.samples(clothoid, RealScalar.of(0.1));
     assertEquals(vector, UnitVector.of(2, 1));
@@ -83,12 +83,12 @@ class ClothoidTransitionTest {
     assertEquals(clothoidTransition.sampled(RealScalar.of(0.1)).length(), 50);
     {
       int val = clothoidTransition.linearized(RealScalar.of(0.2)).length();
-      // System.out.println(val);
+      // IO.println(val);
       assertTrue(10 < val && val < 30);
     }
     {
       int val = clothoidTransition.linearized(RealScalar.of(0.1)).length();
-      // System.out.println(val);
+      // IO.println(val);
       assertTrue(10 < val && val < 60);
     }
   }

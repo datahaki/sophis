@@ -126,7 +126,7 @@ class ThreePointCoordinateTest {
       for (int index = 0; index < P.length(); ++index) {
         // Tensor weights =
         barycentricCoordinate.weights(P, Mean.of(Rotate.PULL.of(P, index).extract(0, 2)));
-        // System.out.println(weights);
+        // IO.println(weights);
         // weights.stream().map(Scalar.class::cast).forEach(Sign::requirePositiveOrZero);
       }
     }

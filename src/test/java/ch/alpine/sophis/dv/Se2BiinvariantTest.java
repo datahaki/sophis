@@ -85,9 +85,9 @@ class Se2BiinvariantTest {
         Tensor w1 = barycentricCoordinate.weights(sequence, point);
         Tensor w2 = barycentricCoordinate.weights(all, one);
         if (!Chop._03.isClose(w1, w2)) {
-          System.out.println("---");
-          System.out.println(w1);
-          System.out.println(w2);
+          IO.println("---");
+          IO.println(w1);
+          IO.println(w2);
           fail();
         }
       }

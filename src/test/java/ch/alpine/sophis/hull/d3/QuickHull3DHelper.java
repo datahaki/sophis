@@ -89,7 +89,7 @@ public class QuickHull3DHelper {
       xhull.buildHull();
     } catch (Exception e) {
       for (int i = 0; i < _coords.length(); i++) {
-        System.out.println(_coords.get(i));
+        IO.println(_coords.get(i));
       }
     }
     if (!xhull.check(System.out))
@@ -118,7 +118,7 @@ public class QuickHull3DHelper {
   public void timingTests() {
     long t0, t1;
     int n = 10;
-    System.out.println("warming up ... ");
+    IO.println("warming up ... ");
     for (int i = 0; i < 2; i++) {
       Tensor _coords = TestHelper.randomSphericalPoints(10000, 1.0);
       QuickHull3D hull = new QuickHull3D(_coords);
@@ -134,7 +134,7 @@ public class QuickHull3DHelper {
         hull.buildHull();
       }
       t1 = System.currentTimeMillis();
-      System.out.println(n + " points: " + (t1 - t0) / (double) cnt + " msec");
+      IO.println(n + " points: " + (t1 - t0) / (double) cnt + " msec");
     }
   }
 }

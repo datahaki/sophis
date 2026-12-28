@@ -35,13 +35,13 @@ class ClothoidDistanceTest {
       Tensor mLA = lrA.string(Tensors.of(pL, q)).get(1);
       Tensor mLL = lrL.string(Tensors.of(pL, q)).get(1);
       Chop._02.requireClose(mLA, mLL);
-      // System.out.println(mLL);
+      // IO.println(mLL);
       // {-1.7030138036773317, 0.2166473557662918, 2.430899623066361}
       // Tensor mLO = ComplexClothoidCurve.INSTANCE.curve(pL, q).apply(Rational.HALF);
-      // System.out.println(mLO);
+      // IO.println(mLO);
       // Tensor mL3 = new ClothoidCurve3(pL, q).apply(Rational.HALF);
-      // System.out.println(mL3);
-      // System.out.println("---");
+      // IO.println(mL3);
+      // IO.println("---");
     }
     {
       Tensor pA = lrA.string(Tensors.of(Array.zeros(3), q)).get(1);
@@ -50,21 +50,21 @@ class ClothoidDistanceTest {
       Chop._05.requireClose(mAA, Tensors.vector(-1.8944972463160186, -0.7629704708387287, 3.1340144486447543));
       Tensor mAL = lrL.string(Tensors.of(pA, q)).get(1);
       Chop._02.requireClose(mAA, mAL);
-      // System.out.println(mAA);
+      // IO.println(mAA);
       // {-1.8944972463160186, -0.7629704708387287, 3.1340144486447543}
       // Tensor mAO = ComplexClothoidCurve.INSTANCE.curve(pA, q).apply(Rational.HALF);
-      // System.out.println(mAO);
+      // IO.println(mAO);
       // Tensor mA3 = new ClothoidCurve3(pA, q).apply(Rational.HALF);
-      // System.out.println(mA3);
-      // System.out.println("---");
+      // IO.println(mA3);
+      // IO.println("---");
     }
     {
       Tensor subL = Nest.of(lrL::string, Tensors.of(Array.zeros(3), q), 2);
-      // System.out.println(Pretty.of(subL.map(Round._4)));
+      // IO.println(Pretty.of(subL.map(Round._4)));
     }
     {
       Tensor subA = Nest.of(lrA::string, Tensors.of(Array.zeros(3), q), 2);
-      // System.out.println(Pretty.of(subA.map(Round._4)));
+      // IO.println(Pretty.of(subA.map(Round._4)));
     }
   }
 }

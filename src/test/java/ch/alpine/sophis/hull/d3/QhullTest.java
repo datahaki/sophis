@@ -15,21 +15,21 @@ class QhullTest {
     // Tensor _pnts =
     TestHelper.addDegeneracy(QuickHull3DHelper.VERTEX_DEGENERACY, coords, hull);
     if (!hull.check(System.out)) {
-      System.out.println("failed for qhull triangulated");
+      IO.println("failed for qhull triangulated");
     }
     if (!hull.check(System.out)) {
-      System.out.println("failed for qhull regular");
+      IO.println("failed for qhull regular");
     }
     // hull = new QuickHull3D ();
     hull.buildHull();
     // hull.triangulate();
     if (!hull.check(System.out)) {
-      System.out.println("failed for QuickHull3D triangulated");
+      IO.println("failed for QuickHull3D triangulated");
     }
     // hull = new QuickHull3D ();
     hull.buildHull();
     if (!hull.check(System.out)) {
-      System.out.println("failed for QuickHull3D regular");
+      IO.println("failed for QuickHull3D regular");
     }
   }
 }

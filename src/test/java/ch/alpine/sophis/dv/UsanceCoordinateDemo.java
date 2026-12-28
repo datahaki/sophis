@@ -27,8 +27,8 @@ enum UsanceCoordinateDemo {
         c1.weights(sequence, point);
         t1.stop();
       }
-      System.out.println(t1.seconds());
-      System.out.println(t2.seconds());
+      IO.println(t1.seconds());
+      IO.println(t2.seconds());
     }
     {
       Manifold manifold = RGroup.INSTANCE;
@@ -43,8 +43,8 @@ enum UsanceCoordinateDemo {
         w1.weights(sequence, point);
         t1.stop();
       }
-      System.out.println(t1.seconds());
-      System.out.println(t2.seconds());
+      IO.println(t1.seconds());
+      IO.println(t2.seconds());
     }
   }
 }
