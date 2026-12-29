@@ -30,7 +30,7 @@ class SignedCurvature2DTest {
     Tensor b = Tensors.vector(0, 1);
     Tensor c = Tensors.vector(-1, 0);
     Chop._12.requireClose(SignedCurvature2D.of(a, b, c).get(), RealScalar.ONE);
-    Chop._12.requireClose(SignedCurvature2D.of(c, b, a).get(), RealScalar.ONE.negate());
+    Chop._12.requireClose(SignedCurvature2D.of(c, b, a).get(), RealScalar.MINUS_ONE);
   }
 
   @Test

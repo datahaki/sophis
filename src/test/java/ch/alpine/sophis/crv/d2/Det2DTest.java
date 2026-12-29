@@ -23,7 +23,7 @@ class Det2DTest {
 
   @Test
   void testMore() {
-    assertEquals(Det2D.of(Tensors.vector(0, 1), Tensors.vector(1, 1)), RealScalar.ONE.negate());
+    assertEquals(Det2D.of(Tensors.vector(0, 1), Tensors.vector(1, 1)), RealScalar.MINUS_ONE);
   }
 
   @Test

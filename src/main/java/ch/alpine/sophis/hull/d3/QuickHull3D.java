@@ -88,7 +88,7 @@ import ch.alpine.tensor.sca.pow.Sqrt;
 class QuickHull3D {
   /** Specifies that the distance tolerance should be
    * computed automatically from the input point data. */
-  public static final Scalar AUTOMATIC_TOLERANCE = RealScalar.ONE.negate();
+  public static final Scalar AUTOMATIC_TOLERANCE = RealScalar.MINUS_ONE;
   // ---
   private final Vertex[] pointBuffer;
   private final Vertex[] maxVtxs = new Vertex[3];

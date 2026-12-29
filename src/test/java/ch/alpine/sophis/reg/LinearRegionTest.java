@@ -19,9 +19,9 @@ class LinearRegionTest {
     assertEquals(linearRegion.center(), RealScalar.of(10));
     assertEquals(linearRegion.radius(), RealScalar.of(2));
     assertEquals(linearRegion.signedDistance(RealScalar.of(7)), RealScalar.of(1));
-    assertEquals(linearRegion.signedDistance(RealScalar.of(9)), RealScalar.of(-1));
+    assertEquals(linearRegion.signedDistance(RealScalar.of(9)), RealScalar.MINUS_ONE);
     assertEquals(linearRegion.signedDistance(RealScalar.of(10)), RealScalar.of(-2));
-    assertEquals(linearRegion.signedDistance(RealScalar.of(11)), RealScalar.of(-1));
+    assertEquals(linearRegion.signedDistance(RealScalar.of(11)), RealScalar.MINUS_ONE);
     assertTrue(ExactScalarQ.of(linearRegion.signedDistance(RealScalar.of(11))));
     assertEquals(linearRegion.distance(RealScalar.of(7)), RealScalar.of(1));
     assertEquals(linearRegion.distance(RealScalar.of(9)), RealScalar.of(0));

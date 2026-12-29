@@ -11,6 +11,6 @@ import ch.alpine.tensor.nrm.Vector2Norm;
 class HeTargetTest {
   @Test
   void testFailNegative() {
-    assertThrows(Exception.class, () -> new HeTarget(Vector2Norm::of, RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> new HeTarget(Vector2Norm::of, RealScalar.MINUS_ONE));
   }
 }

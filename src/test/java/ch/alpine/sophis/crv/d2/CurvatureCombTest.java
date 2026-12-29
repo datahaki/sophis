@@ -33,7 +33,7 @@ class CurvatureCombTest {
   @Test
   void testSimple() {
     Tensor points = Tensors.fromString("{{0, 0}, {1, 1}, {2, 0}}");
-    Tensor tensor = CurvatureComb.of(points, RealScalar.ONE.negate(), false);
+    Tensor tensor = CurvatureComb.of(points, RealScalar.MINUS_ONE, false);
     String string = "{{-0.7071067811865474, 0.7071067811865474}, {1, 2}, {2.7071067811865475, 0.7071067811865474}}";
     Tensor result = Tensors.fromString(string);
     Tolerance.CHOP.requireClose(tensor, result);
@@ -57,7 +57,7 @@ class CurvatureCombTest {
 
   @Test
   void testCircle() {
-    Tensor tensor = CurvatureComb.of(CirclePoints.of(4), RealScalar.ONE.negate(), true);
+    Tensor tensor = CurvatureComb.of(CirclePoints.of(4), RealScalar.MINUS_ONE, true);
     Chop._14.requireClose(tensor, CirclePoints.of(4).multiply(RealScalar.of(2)));
   }
 

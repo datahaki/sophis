@@ -18,10 +18,10 @@ class So2RegionTest {
   void testSimple() {
     So2Region ifr = So2Region.periodic(RealScalar.ONE, RealScalar.ONE);
     assertEquals(ifr.signedDistance(RealScalar.of(2)), RealScalar.ZERO);
-    assertEquals(ifr.signedDistance(RealScalar.of(1)), RealScalar.of(-1));
+    assertEquals(ifr.signedDistance(RealScalar.of(1)), RealScalar.MINUS_ONE);
     assertEquals(ifr.distance(RealScalar.of(1)), RealScalar.ZERO);
     assertEquals(ifr.signedDistance(RealScalar.of(0)), RealScalar.ZERO);
-    assertEquals(ifr.signedDistance(RealScalar.of(-1)), RealScalar.of(1));
+    assertEquals(ifr.signedDistance(RealScalar.MINUS_ONE), RealScalar.of(1));
     assertEquals(ifr.signedDistance(RealScalar.of(-2)), RealScalar.of(2));
   }
 
@@ -30,7 +30,7 @@ class So2RegionTest {
     ImplicitFunctionRegion ifr = So2Region.periodic(RealScalar.ONE, RealScalar.ONE);
     double pi2 = Math.PI * 2;
     assertEquals(ifr.signedDistance(RealScalar.of(2 + pi2)), RealScalar.ZERO);
-    assertEquals(ifr.signedDistance(RealScalar.of(1 + pi2)), RealScalar.of(-1));
+    assertEquals(ifr.signedDistance(RealScalar.of(1 + pi2)), RealScalar.MINUS_ONE);
     assertEquals(ifr.signedDistance(RealScalar.of(0 + pi2)), RealScalar.ZERO);
     assertEquals(ifr.signedDistance(RealScalar.of(-1 + pi2)), RealScalar.of(1));
     assertEquals(ifr.signedDistance(RealScalar.of(-2 + pi2)), RealScalar.of(2));
@@ -41,7 +41,7 @@ class So2RegionTest {
     ImplicitFunctionRegion ifr = So2Region.periodic(RealScalar.ONE, RealScalar.ONE);
     double pi2 = -Math.PI * 2;
     assertEquals(ifr.signedDistance(RealScalar.of(2 + pi2)), RealScalar.ZERO);
-    assertEquals(ifr.signedDistance(RealScalar.of(1 + pi2)), RealScalar.of(-1));
+    assertEquals(ifr.signedDistance(RealScalar.of(1 + pi2)), RealScalar.MINUS_ONE);
     assertEquals(ifr.signedDistance(RealScalar.of(0 + pi2)), RealScalar.ZERO);
     assertEquals(ifr.signedDistance(RealScalar.of(-1 + pi2)), RealScalar.of(1));
     assertEquals(ifr.signedDistance(RealScalar.of(-2 + pi2)), RealScalar.of(2));
@@ -67,6 +67,6 @@ class So2RegionTest {
 
   @Test
   void testFail() {
-    assertThrows(Exception.class, () -> So2Region.periodic(RealScalar.of(2), RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> So2Region.periodic(RealScalar.of(2), RealScalar.MINUS_ONE));
   }
 }

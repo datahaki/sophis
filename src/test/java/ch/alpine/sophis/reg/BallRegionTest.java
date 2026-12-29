@@ -67,6 +67,6 @@ class BallRegionTest {
   @Test
   void testFail() {
     assertThrows(Exception.class, () -> new BallRegion(RealScalar.ZERO, RealScalar.ONE));
-    assertThrows(Exception.class, () -> new BallRegion(Tensors.vector(1, 2), RealScalar.ONE.negate()));
+    assertThrows(Exception.class, () -> new BallRegion(Tensors.vector(1, 2), RealScalar.MINUS_ONE));
   }
 }

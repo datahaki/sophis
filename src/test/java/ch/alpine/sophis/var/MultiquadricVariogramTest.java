@@ -30,6 +30,6 @@ class MultiquadricVariogramTest {
 
   @Test
   void testFailNonPositive() {
-    assertThrows(Exception.class, () -> MultiquadricVariogram.of(RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> MultiquadricVariogram.of(RealScalar.MINUS_ONE));
   }
 }

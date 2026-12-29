@@ -41,7 +41,7 @@ public enum DualC2FourPointCurveSubdivision {
     Scalar pq_f = RealScalar.of(3).add(RealScalar.of(36).multiply(omega)) //
         .divide(RealScalar.of(3).add(RealScalar.of(8).multiply(omega)));
     Scalar rs_f = RealScalar.of(20).multiply(omega) //
-        .divide(RealScalar.of(-1).add(RealScalar.of(8).multiply(omega)));
+        .divide(RealScalar.MINUS_ONE.add(RealScalar.of(8).multiply(omega)));
     Scalar pqrs = RealScalar.of(1).subtract(RealScalar.of(8).multiply(omega)) //
         .divide(RealScalar.of(4));
     return new Dual4PointCurveSubdivision(geodesicSpace, pq_f, rs_f, pqrs);

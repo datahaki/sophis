@@ -38,7 +38,7 @@ import ch.alpine.tensor.sca.ply.InterpolatingPolynomial;
  * @see InterpolatingPolynomial */
 public class BarycentricRationalInterpolation implements ScalarTensorFunction {
   /** sign toggle is cancelled in normalization */
-  private static final Scalar[] SIGNUM = { RealScalar.ONE, RealScalar.ONE.negate() };
+  private static final Scalar[] SIGNUM = { RealScalar.ONE, RealScalar.MINUS_ONE };
 
   /** @param knots vector with increasing entries
    * @param degree non-negative
