@@ -11,7 +11,7 @@ import ch.alpine.tensor.Scalar;
  * 
  * The expected complexity of this algorithm is O(n log n).
  * However, the worst-case complexity is O(n^2). */
-public enum RnCurveDecimation {
+enum RnCurveDecimation {
   ;
   /** @param epsilon
    * @return */

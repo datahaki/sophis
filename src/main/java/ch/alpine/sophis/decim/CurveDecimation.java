@@ -12,7 +12,10 @@ import ch.alpine.tensor.api.TensorUnaryOperator;
 
 /** <a href="http://vixra.org/abs/1909.0174">1909.0174</a> */
 public interface CurveDecimation extends TensorUnaryOperator {
-  /** @param homogeneousSpace
+  /** Example:
+   * CurveDecimation.of(RGroup.INSTANCE, epsilon)
+   * 
+   * @param homogeneousSpace
    * @param epsilon non-negative
    * @return */
   static CurveDecimation of(HomogeneousSpace homogeneousSpace, Scalar epsilon) {
