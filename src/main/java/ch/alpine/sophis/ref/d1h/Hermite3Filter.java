@@ -54,12 +54,12 @@ public class Hermite3Filter implements HermiteFilter {
       Tensor qv = q.get(1);
       Tensor rg = r.get(0);
       Tensor rv = r.get(1);
-      Tensor cg1 = biinvariantMean.mean(Tensors.byRef(pg, qg, rg), CGW);
+      Tensor cg1 = biinvariantMean.mean(Tensor.wrap(pg, qg, rg), CGW);
       Tensor cg2 = pv.subtract(rv).divide(cgk);
       Tensor cg = lieGroup.combine(cg1, cg2);
       Tensor log = lieGroup.tangentSpace(pg).log(rg); // r - p
       Tensor cv1 = log.multiply(cvk);
-      Tensor cv2 = CVW.dot(Tensors.byRef(pv, qv, rv));
+      Tensor cv2 = CVW.dot(Tensor.wrap(pv, qv, rv));
       Tensor cv = cv1.add(cv2);
       return Tensors.of(cg, cv);
     }

@@ -72,6 +72,6 @@ public enum GeoPosition {
     Scalar z = xyz.Get(2);
     Scalar lon = MOD_LON.apply(ArcTan.of(z, x));
     Scalar lat = ArcSin.FUNCTION.apply(y);
-    return Tensor.wrap(List.of(lon, lat));
+    return Tensor.wrap(lon, lat);
   }
 }

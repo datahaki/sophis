@@ -94,7 +94,7 @@ class Hermite3Subdivision implements HermiteSubdivision, Serializable {
       Tensor qv = q.get(1);
       Tensor rg = r.get(0);
       Tensor rv = r.get(1);
-      Tensor cg1 = tripleCenter.apply(Tensors.byRef(pg, qg, rg)); // initial guess
+      Tensor cg1 = tripleCenter.apply(Tensor.wrap(pg, qg, rg)); // initial guess
       Tensor cv1v1 = hsTransport.shift(pg, cg1).apply(pv); // at cg1
       Tensor cv1v2 = hsTransport.shift(rg, cg1).apply(rv); // at cg1
       Tensor cv1df = cv1v2.subtract(cv1v1).multiply(cgk);
@@ -107,7 +107,7 @@ class Hermite3Subdivision implements HermiteSubdivision, Serializable {
       Tensor cpv = hsTransport.shift(pg, cg).apply(pv);
       Tensor cqv = hsTransport.shift(qg, cg).apply(qv);
       Tensor crv = hsTransport.shift(rg, cg).apply(rv);
-      Tensor cv2 = cvw.dot(Tensors.byRef(cpv, cqv, crv));
+      Tensor cv2 = cvw.dot(Tensor.wrap(cpv, cqv, crv));
       Tensor cv = cv1.add(cv2);
       return Tensors.of(cg, cv);
     }

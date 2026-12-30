@@ -25,11 +25,11 @@ public final class MSpline3CurveSubdivision extends RefiningBSpline3CurveSubdivi
 
   @Override // from GeodesicSpace
   public Tensor midpoint(Tensor q, Tensor r) {
-    return biinvariantMean.mean(Tensors.byRef(q, r), MASK_MIDDLE);
+    return biinvariantMean.mean(Tensor.wrap(q, r), MASK_MIDDLE);
   }
 
   @Override // from AbstractBSpline3CurveSubdivision
   protected Tensor center(Tensor p, Tensor q, Tensor r) {
-    return biinvariantMean.mean(Tensors.byRef(p, q, r), MASK_CENTER);
+    return biinvariantMean.mean(Tensor.wrap(p, q, r), MASK_CENTER);
   }
 }
