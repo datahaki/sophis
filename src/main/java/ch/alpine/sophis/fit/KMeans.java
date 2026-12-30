@@ -15,7 +15,7 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.num.RandomPermutation;
+import ch.alpine.tensor.grp.RandomPermutation;
 
 /** TODO API does not enforce mandatory initialization of class, i.e setSeeds */
 public class KMeans {

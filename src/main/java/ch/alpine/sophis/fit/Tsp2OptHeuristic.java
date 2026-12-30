@@ -8,8 +8,8 @@ import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.grp.RandomPermutation;
 import ch.alpine.tensor.mat.SymmetricMatrixQ;
-import ch.alpine.tensor.num.RandomPermutation;
 
 /** greedy heuristic to optimize traveling salesman problem
  * 
